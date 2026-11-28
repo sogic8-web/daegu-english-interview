@@ -60,10 +60,20 @@ python3 -m http.server 8000
 - 조언은 수치와 함께 문장으로 생성됩니다(예: “분당 175단어는 빠릅니다…”, “‘confidence’를 5회 반복했습니다…”).
 
 ### AI 심층 평가 (선택)
-설정에서 Gemini 또는 OpenAI API 키를 넣으면 실제 면접관 관점의 채점, 문장 교정(Before → After), 맞춤 조언, 다음 연습 과제를 추가로 받습니다.
-- 키는 `localStorage`에만 저장되고 서버로 보내지 않습니다.
-- Gemini는 모델을 비워 두면 `models.list`에서 사용 가능한 Flash 계열을 자동 선택합니다.
-- 401/403(키), 429(한도), 404(모델) 오류를 한국어로 안내합니다.
+설정에서 **Groq(무료·카드 불필요)**, Gemini, OpenAI 중 하나를 골라 API 키를 넣으면 실제 면접관 관점의 채점, 문장 교정(Before → After), 맞춤 조언, 다음 연습 과제를 추가로 받습니다.
+
+| 제공자 | 모델 | 무료 여부 | 키 발급 |
+|---|---|---|---|
+| **Groq** | `llama-3.3-70b-versatile` (기본) | 카드 등록 없이 하루 1,000회 | <https://console.groq.com/keys> |
+| Gemini | Flash 계열 자동 선택 | 무료 한도 | <https://aistudio.google.com/apikey> |
+| OpenAI | `gpt-4o-mini` | 유료 크레딧 | <https://platform.openai.com/api-keys> |
+
+- Groq는 OpenAI 호환 Chat Completions(`https://api.groq.com/openai/v1/chat/completions`)로 호출하며 `response_format: {type:"json_object"}`를 쓰고, JSON 모드를 거부하는 모델이면 일반 응답으로 한 번 더 시도한 뒤 본문에서 JSON을 파싱합니다.
+- 키는 제공자별로 나눠 `localStorage`에만 저장되고 서버로 보내지 않습니다. 제공자를 바꿔도 각 키·모델이 그대로 남습니다.
+- 401/403(키), 429(한도, Groq는 하루/분당 구분), 404(모델) 오류를 한국어로 안내합니다.
+
+### 연습 기록 초기화
+설정 → **연습 기록 초기화**에서 두 단계 확인(→ 취소/전체 기록 지우기)을 거쳐 `history`를 비웁니다. 홈의 연습 횟수·평균 점수·최근 점수가 바로 `0 / – / –`으로 돌아가고, API 키·음성·응시번호 설정은 유지됩니다.
 
 ## 파일 구조
 
@@ -74,7 +84,7 @@ src/shell.html    HTML 뼈대
 src/styles.css    디자인 시스템
 src/questions.js  문제 은행 21문항
 src/app.js        화면·타이머·TTS/STT·채점·AI 평가
-_src/             로컬 검증 스크립트(verify.py, verify2.py, shots.py) — 저장소에는 올리지 않음
+_src/             로컬 검증 스크립트(verify.py, verify2.py, verify3.py, shots.py) — 저장소에는 올리지 않음
 ```
 
 빌드: `python3 build.py`
@@ -99,7 +109,11 @@ git push -u origin main
 - 콘솔 오류 0건, `window.onerror` 0건
 - 구상 타이머 종료 시 자동 전환, 음성인식 시작/정지, 영역 필터, 21문항 목록, 기록 저장/상세 확인
 - 21문항 모범 답변 자체 채점 83~91점, 핵심 개념 커버리지 21문항 모두 100%
-- 실기기(Android Chrome) 음성인식·TTS 실호출은 배포 후 확인 필요
+- Groq: 제공자 4종 표시·선택, 키 발급 링크(`target=_blank`), `localStorage` 저장·새로고침 유지, 제공자별 키 분리,
+  요청 형식(엔드포인트·Bearer·`llama-3.3-70b-versatile`·`response_format`), 결선 테스트, 429 하루 한도 안내,
+  결과 화면 AI 심층평가(JSON 폴백 파싱)까지 확인 — 모두 통과
+- 연습 기록 초기화: 2단계 확인·취소 시 유지, 실행 시 `history` 비움, 홈 통계 `0 / – / –` 갱신, 키·설정 보존 — 모두 통과
+- 실기기(Android Chrome) 음성인식·TTS 실호출과 실제 Groq 키 호출은 배포 후 확인 필요
 
 ## 한계
 

@@ -31,6 +31,12 @@
   };
 
   /* ---------- settings ---------- */
+  var AI_PROVIDERS = ['off', 'groq', 'gemini', 'openai'];
+  var AI_NAME = { off: '사용 안 함', groq: 'Groq', gemini: 'Gemini', openai: 'OpenAI' };
+  var GROQ_MODEL = 'llama-3.3-70b-versatile';
+  var GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+  var GROQ_KEY_URL = 'https://console.groq.com/keys';
+
   var DEFAULT_SETTINGS = {
     candidate: '',
     rate: 1,
@@ -40,16 +46,33 @@
     countWarn: true,
     aiProvider: 'off',
     aiKey: '',
-    aiModel: ''
+    aiModel: '',
+    aiKeys: { groq: '', gemini: '', openai: '' },
+    aiModels: { groq: '', gemini: '', openai: '' }
   };
 
   function loadSettings() {
+    var s;
     try {
       var raw = localStorage.getItem(LS.settings);
-      if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
-      return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
-    } catch (e) { return Object.assign({}, DEFAULT_SETTINGS); }
+      s = Object.assign({}, DEFAULT_SETTINGS, raw ? JSON.parse(raw) : {});
+    } catch (e) { s = Object.assign({}, DEFAULT_SETTINGS); }
+    /* 제공자별 키·모델 저장소. 예전 단일 aiKey/aiModel은 현재 제공자 자리로 옮긴다. */
+    s.aiKeys = Object.assign({ groq: '', gemini: '', openai: '' }, s.aiKeys || {});
+    s.aiModels = Object.assign({ groq: '', gemini: '', openai: '' }, s.aiModels || {});
+    if (AI_PROVIDERS.indexOf(s.aiProvider) < 0) s.aiProvider = 'off';
+    if (s.aiProvider === 'off') {
+      s.aiKey = ''; s.aiModel = '';
+    } else {
+      if (s.aiKey && !s.aiKeys[s.aiProvider]) s.aiKeys[s.aiProvider] = s.aiKey;
+      if (s.aiModel && !s.aiModels[s.aiProvider]) s.aiModels[s.aiProvider] = s.aiModel;
+      s.aiKey = s.aiKeys[s.aiProvider] || '';
+      s.aiModel = s.aiModels[s.aiProvider] || '';
+    }
+    return s;
   }
+
+  function aiName(p) { return AI_NAME[p || SET.aiProvider] || 'AI'; }
   function saveSettings(s) {
     try { localStorage.setItem(LS.settings, JSON.stringify(s)); } catch (e) {}
   }
@@ -80,6 +103,7 @@
     detailId: null,
     showModel: false,
     showKo: false,
+    resetConfirm: false,
     tid: null,
     warned: false,
     finished: false
@@ -1021,7 +1045,7 @@
     var hasKey = SET.aiProvider !== 'off' && SET.aiKey;
     if (!hasKey) {
       return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">선택</span></div>' +
-        '<p class="sub" style="margin-top:8px">Gemini 또는 OpenAI API 키를 넣으면 실제 면접관 관점의 정밀 채점, 문장 교정(Before → After), 맞춤 조언을 받을 수 있습니다. 기본 루브릭 평가는 키 없이도 그대로 동작합니다.</p>' +
+        '<p class="sub" style="margin-top:8px">Groq(무료) · Gemini · OpenAI API 키를 넣으면 실제 면접관 관점의 정밀 채점, 문장 교정(Before → After), 맞춤 조언을 받을 수 있습니다. 기본 루브릭 평가는 키 없이도 그대로 동작합니다.</p>' +
         '<button class="btn btn-sm btn-soft mt-s" data-act="go" data-screen="settings">API 키 설정하기</button>';
     }
     if (S.aiBusy) {
@@ -1037,7 +1061,7 @@
     var a = S.ai;
     if (!a) {
       return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">준비됨</span></div>' +
-        '<p class="sub" style="margin-top:8px">' + (SET.aiProvider === 'gemini' ? 'Gemini' : 'OpenAI') + '로 문장 교정과 맞춤 조언을 받습니다.</p>' +
+        '<p class="sub" style="margin-top:8px">' + aiName() + '로 문장 교정과 맞춤 조언을 받습니다.</p>' +
         '<button class="btn btn-sm btn-soft mt-s" data-act="ai">AI 심층 평가 받기</button>';
     }
     var corrections = (a.corrections || []).slice(0, 4).map(function (c) {
@@ -1125,9 +1149,24 @@
   /* ---------------- settings ---------------- */
   function renderSettings() {
     var voices = VOICES.filter(function (v) { return /^en/i.test(v.lang || ''); });
+    var his = loadHistory();
     var voiceOpts = '<option value="">자동 (기기 기본 영어 음성)</option>' + voices.map(function (v) {
       return '<option value="' + esc(v.voiceURI) + '" ' + (SET.voice === v.voiceURI ? 'selected' : '') + '>' + esc(v.name + ' · ' + v.lang) + '</option>';
     }).join('');
+
+    var p = SET.aiProvider;
+    var keyPlaceholder = p === 'groq' ? 'gsk_...' : p === 'gemini' ? 'AIza...' : p === 'openai' ? 'sk-...' : '제공자를 먼저 선택하세요';
+    var modelPlaceholder = p === 'groq' ? GROQ_MODEL + ' (기본)' : p === 'gemini' ? '자동 선택 (권장)' : p === 'openai' ? 'gpt-4o-mini' : '';
+    var modelHint = p === 'groq'
+      ? '비워 두면 ' + GROQ_MODEL + '로 평가합니다.'
+      : p === 'gemini' ? '비워 두면 사용 가능한 Flash 계열 모델을 자동으로 찾습니다.'
+      : p === 'openai' ? '비워 두면 gpt-4o-mini로 평가합니다.'
+      : '제공자를 선택하면 모델을 정할 수 있습니다.';
+    var providerHint = p === 'groq'
+      ? 'OpenAI 호환 API · 무료 등급이라 결제 정보가 필요 없습니다.'
+      : p === 'gemini' ? 'Google AI Studio 키 · 무료 한도 안에서 사용합니다.'
+      : p === 'openai' ? 'OpenAI 키 · 크레딧이 있어야 동작합니다.'
+      : 'Groq는 카드 등록 없이 무료로 하루 1,000회까지 쓸 수 있어 가장 간단합니다.';
 
     return '<div class="hero" style="padding-top:16px"><h1 style="font-size:21px">설정</h1>' +
       '<p>면접 진행 방식과 음성, AI 평가를 조정합니다. 모든 값은 이 브라우저에만 저장됩니다.</p></div>' +
@@ -1165,17 +1204,35 @@
         '<div class="row"><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">선택</span></div>' +
         '<p class="tiny" style="margin-top:6px">키 없이도 기본 루브릭 평가가 동작합니다. 키를 넣으면 실제 면접관 관점의 채점·문장 교정·맞춤 조언을 추가로 받습니다. 키는 <b>이 브라우저(localStorage)</b>에만 저장되며 서버로 보내지 않습니다.</p>' +
         '<div class="field"><label>제공자</label><div class="seg">' +
-          [['off', '사용 안 함'], ['gemini', 'Gemini'], ['openai', 'OpenAI']].map(function (x) {
-            return '<button class="' + (SET.aiProvider === x[0] ? 'on' : '') + '" data-act="provider" data-v="' + x[0] + '">' + x[1] + '</button>';
-          }).join('') + '</div></div>' +
+          AI_PROVIDERS.map(function (k) {
+            return '<button class="' + (p === k ? 'on' : '') + '" data-act="provider" data-v="' + k + '">' + AI_NAME[k] + (k === 'groq' ? '<i class="seg-free">무료</i>' : '') + '</button>';
+          }).join('') + '</div>' +
+          '<div class="hint">' + providerHint + '</div></div>' +
         '<div class="field"><label>API 키</label>' +
-          '<input class="input" id="setAiKey" type="password" autocomplete="off" spellcheck="false" placeholder="' + (SET.aiProvider === 'gemini' ? 'AIza...' : SET.aiProvider === 'openai' ? 'sk-...' : '제공자를 먼저 선택하세요') + '" value="' + esc(SET.aiKey) + '">' +
-          '<div class="hint">Gemini: aistudio.google.com/apikey · OpenAI: platform.openai.com/api-keys</div></div>' +
+          '<input class="input" id="setAiKey" type="password" autocomplete="off" spellcheck="false" placeholder="' + keyPlaceholder + '" value="' + esc(SET.aiKey) + '">' +
+          '<div class="hint">' +
+            (p === 'groq' ? '<b>카드 등록 없이 무료로 하루 1,000회까지</b> 사용 가능 · 키는 이 브라우저에만 저장됩니다.' :
+             p === 'gemini' ? '발급: aistudio.google.com/apikey' :
+             p === 'openai' ? '발급: platform.openai.com/api-keys' :
+             '제공자를 선택한 뒤 키를 넣어 주세요.') +
+          '</div></div>' +
+        (p === 'groq' ? '<a class="keylink" href="' + GROQ_KEY_URL + '" target="_blank" rel="noopener"><span class="kl-t">Groq API 키 발급받기</span><span class="kl-u">console.groq.com/keys ↗</span></a>' : '') +
         '<div class="field"><label>모델 (선택)</label>' +
-          '<input class="input" id="setAiModel" placeholder="' + (SET.aiProvider === 'gemini' ? '자동 선택 (권장)' : 'gpt-4o-mini') + '" value="' + esc(SET.aiModel) + '">' +
-          '<div class="hint">비워 두면 사용 가능한 모델을 자동으로 찾습니다.</div></div>' +
+          '<input class="input" id="setAiModel" placeholder="' + modelPlaceholder + '" value="' + esc(SET.aiModel) + '">' +
+          '<div class="hint">' + modelHint + '</div></div>' +
         '<div class="btn-row mt-s"><button class="btn btn-sm btn-soft" data-act="saveSettings">설정 저장</button>' +
         '<button class="btn btn-sm btn-ghost" data-act="testAI">연결 테스트</button></div>' +
+      '</div>' +
+
+      '<div class="card pad mt" id="resetCard">' +
+        '<div class="row"><b class="h3">연습 기록 초기화</b><span class="sp"></span><span class="badge ' + (his.length ? 'b' : 't') + '">' + his.length + '회</span></div>' +
+        '<p class="tiny" style="margin-top:6px">홈의 <b>연습 횟수·평균 점수·최근 점수</b>와 연습 기록 목록이 모두 지워집니다. API 키·음성·응시번호 설정은 그대로 남습니다.</p>' +
+        (S.resetConfirm
+          ? '<div class="notice warn" style="margin-top:10px;display:block"><b>정말 지울까요?</b> 연습 기록 ' + his.length + '건과 모든 점수가 사라지며 되돌릴 수 없습니다.</div>' +
+            '<div class="btn-row mt-s"><button class="btn btn-sm btn-ghost" data-act="resetCancel">취소</button>' +
+            '<button class="btn btn-sm btn-danger" data-act="resetDo"' + (his.length ? '' : ' disabled') + '>전체 기록 지우기</button></div>'
+          : '<button class="btn btn-sm btn-danger-soft mt-s" data-act="resetAsk"' + (his.length ? '' : ' disabled') + '>전체 점수·연습 기록 초기화</button>' +
+            (his.length ? '' : '<div class="hint">아직 지울 연습 기록이 없습니다.</div>')) +
       '</div>' +
 
       '<button class="btn btn-primary mt" data-act="saveClose">저장하고 닫기</button>' +
@@ -1354,9 +1411,47 @@
     return { model: model, text: txt };
   }
 
+  async function callGroq(prompt) {
+    var model = SET.aiModel || GROQ_MODEL;
+    var messages = [
+      { role: 'system', content: 'You are a strict but fair elementary English interview examiner. Reply with JSON only.' },
+      { role: 'user', content: prompt }
+    ];
+    async function send(m, jsonMode) {
+      var body = { model: m, temperature: 0.35, max_tokens: 2048, messages: messages };
+      if (jsonMode) body.response_format = { type: 'json_object' };
+      var res = await fetch(GROQ_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + SET.aiKey },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new AIError(res.status, await res.text().catch(function () { return ''; }));
+      var j = await res.json();
+      var txt = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (!txt) throw new AIError(204, 'empty');
+      return { model: m, text: txt };
+    }
+    try {
+      return await send(model, true);
+    } catch (err) {
+      /* 404: 적어 둔 모델명이 없으면 기본 모델로, 400: JSON 모드 미지원이면 일반 응답으로 한 번 더 */
+      if (err && err.status === 404 && SET.aiModel) {
+        SET.aiModel = ''; SET.aiModels.groq = ''; saveSettings(SET);
+        return await send(GROQ_MODEL, true);
+      }
+      if (err && err.status === 400) return await send(model, false);
+      throw err;
+    }
+  }
+
   function aiErrorText(err) {
     var st = err && err.status;
     var d = String((err && err.detail) || '');
+    if (st === 429 && SET.aiProvider === 'groq') {
+      return /per day|rpd|daily/i.test(d)
+        ? 'Groq 무료 하루 한도(1,000회)를 모두 썼습니다(429). 내일 다시 시도하거나 다른 제공자 키를 넣어 주세요.'
+        : 'Groq 무료 사용 한도에 걸렸습니다(429). 분당 요청 한도이니 잠시 후 다시 시도해 주세요.';
+    }
     if (/quota|credit|billing|insufficient/i.test(d) && st === 429) return 'API 사용 한도 또는 크레딧이 부족합니다(429). 결제·잔액을 확인하거나 다른 키를 넣어 주세요.';
     if (st === 401 || st === 403) return 'API 키가 올바르지 않거나 권한이 없습니다(' + st + '). 설정에서 키를 확인해 주세요.';
     if (st === 429) return 'API 사용 한도에 걸렸습니다(429). 잠시 후 다시 시도하세요.';
@@ -1377,7 +1472,9 @@
     var p = preset();
     try {
       var prompt = aiPrompt(q, S.answer, r, p);
-      var out = (SET.aiProvider === 'gemini') ? await callGemini(prompt) : await callOpenAI(prompt);
+      var out = (SET.aiProvider === 'gemini') ? await callGemini(prompt)
+        : (SET.aiProvider === 'groq') ? await callGroq(prompt)
+        : await callOpenAI(prompt);
       var data = parseAIJson(out.text);
       data.__model = out.model;
       S.ai = data;
@@ -1399,6 +1496,8 @@
       var out;
       if (SET.aiProvider === 'gemini') {
         out = await callGemini('Reply with exactly this JSON: {"ok":true}');
+      } else if (SET.aiProvider === 'groq') {
+        out = await callGroq('Reply with exactly this JSON: {"ok":true}');
       } else {
         out = await callOpenAI('Reply with exactly this JSON: {"ok":true}');
       }
@@ -1457,9 +1556,15 @@
     var c = document.getElementById('setCandidate');
     if (c) SET.candidate = c.value.trim();
     var k = document.getElementById('setAiKey');
-    if (k) SET.aiKey = k.value.trim();
+    if (k) {
+      SET.aiKey = k.value.trim();
+      if (SET.aiProvider !== 'off') SET.aiKeys[SET.aiProvider] = SET.aiKey;
+    }
     var m = document.getElementById('setAiModel');
-    if (m) SET.aiModel = m.value.trim();
+    if (m) {
+      SET.aiModel = m.value.trim();
+      if (SET.aiProvider !== 'off') SET.aiModels[SET.aiProvider] = SET.aiModel;
+    }
     var v = document.getElementById('setVoice');
     if (v) SET.voice = v.value;
     saveSettings(SET);
@@ -1468,6 +1573,15 @@
   function clearHistory() {
     saveHistoryList([]);
     toast('연습 기록을 모두 지웠습니다');
+    render();
+  }
+
+  /* 설정의 전체 점수·연습 기록 초기화 — 키·음성·응시번호는 그대로 둔다 */
+  function resetAllScores() {
+    var n = loadHistory().length;
+    saveHistoryList([]);
+    S.resetConfirm = false;
+    toast(n ? '연습 기록 ' + n + '건과 점수를 모두 지웠습니다' : '지울 연습 기록이 없습니다');
     render();
   }
 
@@ -1583,9 +1697,21 @@
         S.detailId = id; go('detail'); break;
       case 'clearHistory':
         clearHistory(); break;
-      case 'provider':
+      case 'resetAsk':
         readSettingsFromDom();
-        SET.aiProvider = v; saveSettings(SET); render(); break;
+        S.resetConfirm = true; render(); break;
+      case 'resetCancel':
+        readSettingsFromDom();
+        S.resetConfirm = false; render(); break;
+      case 'resetDo':
+        resetAllScores(); break;
+      case 'provider':
+        readSettingsFromDom();               /* 지금 제공자의 키·모델을 먼저 저장하고 */
+        SET.aiProvider = v;
+        SET.aiKey = v === 'off' ? '' : (SET.aiKeys[v] || '');
+        SET.aiModel = v === 'off' ? '' : (SET.aiModels[v] || '');
+        S.resetConfirm = false;
+        saveSettings(SET); render(); break;
       case 'toggle':
         readSettingsFromDom();
         var k = t.getAttribute('data-k');

@@ -33,7 +33,8 @@
   /* ---------- settings ---------- */
   var AI_PROVIDERS = ['off', 'groq', 'gemini', 'openai'];
   var AI_NAME = { off: '사용 안 함', groq: 'Groq', gemini: 'Gemini', openai: 'OpenAI' };
-  var GROQ_MODEL = 'llama-3.3-70b-versatile';
+  var GROQ_MODEL = 'openai/gpt-oss-120b';
+  var GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
   var GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
   var GROQ_KEY_URL = 'https://console.groq.com/keys';
 
@@ -1411,6 +1412,27 @@
     return { model: model, text: txt };
   }
 
+  async function discoverGroqModels() {
+    try {
+      var res = await fetch(GROQ_MODELS_URL, {
+        headers: { Authorization: 'Bearer ' + SET.aiKey }
+      });
+      if (!res.ok) return [];
+      var j = await res.json();
+      var list = (j.data || [])
+        .map(function (m) { return m.id || ''; })
+        .filter(function (id) {
+          return id && !/whisper|tts|playai|guard|safeguard|orpheus|distil-whisper/i.test(id);
+        });
+      var pref = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'llama-3.1-8b-instant', 'openai/gpt-oss-20b'];
+      list.sort(function (a, b) {
+        var ia = pref.indexOf(a), ib = pref.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      return list;
+    } catch (e) { return []; }
+  }
+
   async function callGroq(prompt) {
     var model = SET.aiModel || GROQ_MODEL;
     var messages = [
@@ -1434,12 +1456,29 @@
     try {
       return await send(model, true);
     } catch (err) {
-      /* 404: 적어 둔 모델명이 없으면 기본 모델로, 400: JSON 모드 미지원이면 일반 응답으로 한 번 더 */
-      if (err && err.status === 404 && SET.aiModel) {
-        SET.aiModel = ''; SET.aiModels.groq = ''; saveSettings(SET);
-        return await send(GROQ_MODEL, true);
-      }
       if (err && err.status === 400) return await send(model, false);
+      if (err && err.status === 404) {
+        var cands = await discoverGroqModels();
+        var tried = {}; tried[model] = true;
+        var fallbacks = cands.concat(['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant']);
+        for (var i = 0; i < fallbacks.length; i++) {
+          var cand = fallbacks[i];
+          if (!cand || tried[cand]) continue;
+          tried[cand] = true;
+          try {
+            var out = await send(cand, true);
+            SET.aiModel = cand; SET.aiModels.groq = cand; saveSettings(SET);
+            return out;
+          } catch (e2) {
+            if (e2 && e2.status === 400) {
+              var out2 = await send(cand, false);
+              SET.aiModel = cand; SET.aiModels.groq = cand; saveSettings(SET);
+              return out2;
+            }
+            if (!e2 || e2.status !== 404) throw e2;
+          }
+        }
+      }
       throw err;
     }
   }

@@ -1,0 +1,2721 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7FAFF">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="대구 영어면접">
+<meta name="description" content="대구광역시 초등교사 임용 2차 영어면접 실전 연습 — 면접관 질의·구상/답변 타이머·음성인식·루브릭 평가·모범 답변. 공고 제2025-612호 기준.">
+<title>대구 초등임용 영어면접 · 실전 연습</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   대구 초등 임용 2차 · 영어면접 — design system
+   ============================================================ */
+:root{
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#64748B;
+  --muted-2:#94A3B8;
+  --line:#E6EBF3;
+  --line-2:#EEF2F8;
+  --bg:#F5F8FD;
+  --card:#FFFFFF;
+  --brand:#2563EB;
+  --brand-2:#1D4ED8;
+  --brand-soft:#EAF1FF;
+  --brand-ink:#1B3FA0;
+  --teal:#0E9384;
+  --teal-soft:#E6F7F4;
+  --amber:#B45309;
+  --amber-soft:#FEF3E2;
+  --rose:#BE123C;
+  --rose-soft:#FEE9EE;
+  --violet:#6D28D9;
+  --violet-soft:#F2ECFF;
+  --r-lg:20px;
+  --r-md:16px;
+  --r-sm:12px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 28px -16px rgba(15,23,42,.18);
+  --shadow-press:0 1px 2px rgba(15,23,42,.08) inset;
+  --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --serif:"Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(1200px 480px at 50% -220px, #DDE9FF 0%, rgba(221,233,255,0) 62%),
+    linear-gradient(180deg,#F7FAFF 0%, var(--bg) 38%, #F3F6FB 100%);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:-0.01em;
+  min-height:100dvh;
+  overscroll-behavior-y:none;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+::selection{background:#CFE0FF}
+
+.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+.view{flex:1;padding:0 16px calc(28px + var(--safe-b))}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  background:rgba(250,252,255,.82);
+  border-bottom:1px solid rgba(230,235,243,.9);
+  padding:10px 16px 9px;
+}
+.topbar-in{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{
+  width:30px;height:30px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(150deg,#3B82F6,#1D4ED8 60%,#1E3A8A);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;
+  box-shadow:0 6px 14px -6px rgba(37,99,235,.75);
+  letter-spacing:0;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-txt b{font-size:13.5px;font-weight:750;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{font-size:10.5px;color:var(--muted);letter-spacing:-0.005em}
+.topbar-sp{flex:1}
+.icon-btn{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  color:var(--ink-2);background:rgba(255,255,255,.7);border:1px solid var(--line);
+  transition:transform .12s ease, background .15s ease;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:18px;height:18px}
+
+/* ---------- steps ---------- */
+.steps{display:flex;gap:6px;padding:12px 16px 0;max-width:520px;margin:0 auto;width:100%}
+.steps .st{
+  flex:1;display:flex;flex-direction:column;gap:5px;align-items:center;
+  font-size:10.5px;color:var(--muted-2);font-weight:650;letter-spacing:-0.02em;
+}
+.steps .st i{display:block;width:100%;height:3px;border-radius:99px;background:#E3E9F3;transition:background .25s ease}
+.steps .st.done i{background:#BBD0F7}
+.steps .st.on i{background:linear-gradient(90deg,#3B82F6,#1D4ED8)}
+.steps .st.on{color:var(--brand-2)}
+.steps .st.done{color:var(--muted)}
+
+/* ---------- generic ---------- */
+.screen{animation:rise .28s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);
+}
+.pad{padding:18px}
+.mt{margin-top:14px}.mt-s{margin-top:9px}.mt-l{margin-top:22px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.h1{font-size:23px;font-weight:790;letter-spacing:-0.035em;line-height:1.28;margin:0}
+.h2{font-size:16px;font-weight:750;letter-spacing:-0.025em;margin:0}
+.h3{font-size:13.5px;font-weight:720;letter-spacing:-0.02em;margin:0}
+.sub{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.tiny{font-size:11px;color:var(--muted);letter-spacing:-0.005em}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ---------- chips / badges ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:680;
+  background:#F2F5FA;color:var(--ink-2);border:1px solid transparent;
+  white-space:nowrap;letter-spacing:-0.02em;
+}
+.chip.on{background:var(--brand-soft);color:var(--brand-2);border-color:#C7DAFF}
+.chip.tag{background:#F6F8FC;color:var(--muted);font-weight:620}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;
+  font-size:10.5px;font-weight:750;letter-spacing:-0.01em;
+}
+.badge.b{background:var(--brand-soft);color:var(--brand-2)}
+.badge.t{background:var(--teal-soft);color:var(--teal)}
+.badge.a{background:var(--amber-soft);color:var(--amber)}
+.badge.v{background:var(--violet-soft);color:var(--violet)}
+.badge.r{background:var(--rose-soft);color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px 16px 4px;margin:0 -16px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:52px;padding:0 20px;border-radius:15px;font-size:15px;font-weight:730;
+  letter-spacing:-0.02em;transition:transform .12s ease, box-shadow .16s ease, background .16s ease;
+  width:100%;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{
+  background:linear-gradient(180deg,#3B82F6 0%, #2563EB 45%, #1D4ED8 100%);
+  color:#fff;box-shadow:0 10px 22px -12px rgba(29,78,216,.85), 0 1px 0 rgba(255,255,255,.25) inset;
+}
+.btn-dark{background:#101B33;color:#fff;box-shadow:0 10px 22px -14px rgba(16,27,51,.9)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink-2);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.btn-soft{background:var(--brand-soft);color:var(--brand-2)}
+.btn-sm{height:42px;font-size:13.5px;border-radius:12px;width:auto;padding:0 15px}
+.btn-xs{height:34px;font-size:12px;border-radius:10px;width:auto;padding:0 11px;font-weight:700}
+.btn-sm,.btn-xs{flex:0 0 auto;white-space:nowrap}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.btn-xs svg{width:14px;height:14px}
+.btn-sm svg{width:15px;height:15px}
+.link svg{width:13px;height:13px}
+.qitem .qm svg{width:15px;height:15px}
+.btn-row{display:flex;gap:8px}
+.btn-row .btn{flex:1}
+.link{color:var(--brand-2);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}
+.link:active{opacity:.6}
+
+/* ---------- home ---------- */
+.hero{
+  padding:22px 2px 4px;
+}
+.hero .eyebrow{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--brand-2)}
+.hero .dot{width:6px;height:6px;border-radius:99px;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+.hero h1{margin:8px 0 0;font-size:26px;line-height:1.25;letter-spacing:-0.045em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--brand-2)}
+.hero p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+.stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+.stat span{font-size:10.5px;color:var(--muted);font-weight:620}
+
+.section-h{display:flex;align-items:baseline;gap:8px;margin:26px 2px 10px}
+.section-h h2{margin:0;font-size:14.5px;font-weight:770;letter-spacing:-0.03em}
+.section-h span{font-size:11.5px;color:var(--muted-2)}
+
+/* mode grid */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mode{
+  text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+  padding:13px 13px 12px;box-shadow:0 1px 2px rgba(15,23,42,.03);
+  transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease;position:relative;overflow:hidden;
+}
+.mode:active{transform:scale(.985)}
+.mode.on{border-color:#8DB2FF;box-shadow:0 0 0 3px rgba(37,99,235,.10), var(--shadow)}
+.mode .m-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mode b{font-size:13.5px;font-weight:750;letter-spacing:-0.03em}
+.mode .m-time{margin-top:7px;font-size:19px;font-weight:800;letter-spacing:-0.045em;font-variant-numeric:tabular-nums;line-height:1.2}
+.mode .m-time small{font-size:10.5px;font-weight:650;color:var(--muted);margin-left:4px;letter-spacing:0}
+.mode .m-free{font-size:17px;letter-spacing:-0.03em}
+.mode .m-desc{font-size:10.5px;color:var(--muted);margin-top:2px}
+.mode .m-ico{font-size:15px;line-height:1}
+
+/* start card */
+.start-card{
+  margin-top:12px;border-radius:var(--r-lg);padding:18px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1E3A8A 0%, #1D4ED8 52%, #2563EB 100%);
+  box-shadow:0 18px 40px -22px rgba(29,78,216,.9);
+}
+.start-card::after{
+  content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.24), rgba(255,255,255,0) 70%);
+}
+.start-card .sc-q{font-size:11.5px;font-weight:700;opacity:.82;letter-spacing:.02em}
+.start-card h3{margin:6px 0 0;font-size:16.5px;line-height:1.45;font-weight:720;letter-spacing:-0.02em;font-family:var(--serif);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.start-card .sc-meta{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.start-card .sc-meta span{font-size:10.5px;font-weight:650;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:999px}
+.start-card .btn{margin-top:15px;background:#fff;color:#1D4ED8;box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}
+
+/* question list */
+.qlist{display:flex;flex-direction:column;gap:7px}
+.qitem{
+  display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+  transition:border-color .15s, transform .12s;
+}
+.qitem:active{transform:scale(.99);border-color:#BBD0F7}
+.qitem .qn{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#F1F5FC;color:var(--muted);
+  display:grid;place-items:center;font-size:11px;font-weight:750;margin-top:1px;
+}
+.qitem .qt{font-size:12.5px;line-height:1.45;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-0.01em}
+.qitem .qa{font-size:10px;font-weight:700;color:var(--muted-2);margin-top:5px;letter-spacing:0}
+.qitem .qm{flex:0 0 auto;color:#CBD5E1;margin-top:4px}
+
+/* ---------- question stage ---------- */
+.qcard{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:18px 18px 16px;position:relative;overflow:hidden;
+}
+.qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#3B82F6,#1D4ED8)}
+.qcard .q-top{display:flex;align-items:center;gap:7px;margin-bottom:11px}
+.q-num{
+  font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--brand-2);
+  background:var(--brand-soft);padding:4px 8px;border-radius:7px;
+}
+.q-en{
+  font-family:var(--serif);font-size:16.5px;line-height:1.62;letter-spacing:-0.005em;color:#111C33;
+  margin:0;
+}
+.q-en::first-letter{font-weight:600}
+.q-ko{
+  margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;
+  font-size:12.5px;color:var(--muted);line-height:1.6;display:none;
+}
+.q-ko.show{display:block;animation:rise .22s ease both}
+.q-cond{
+  margin-top:12px;background:var(--amber-soft);border:1px solid #F7E2C0;border-radius:11px;
+  padding:9px 11px;font-size:11.5px;color:#8A4B08;line-height:1.5;display:flex;gap:7px;align-items:flex-start;
+}
+.q-cond b{font-weight:780}
+
+.tts-bar{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tts-play{
+  display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:11px;white-space:nowrap;
+  background:var(--brand-soft);	color:var(--brand-2);font-size:12.5px;font-weight:740;letter-spacing:-0.02em;
+}
+.tts-play:active{background:#DCE8FF}
+.speeds{display:inline-flex;background:#F2F5FA;border-radius:10px;padding:3px;gap:2px}
+.speeds button{
+  height:30px;padding:0 9px;border-radius:8px;font-size:11px;font-weight:700;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.speeds button.on{background:#fff;color:var(--brand-2);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+
+/* timer */
+.timer-wrap{display:flex;flex-direction:column;align-items:center;padding:24px 0 6px}
+.timer-label{font-size:11.5px;font-weight:730;color:var(--muted);letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+.timer{
+  font-family:var(--sans);
+  font-size:62px;font-weight:800;letter-spacing:-0.055em;line-height:1.08;margin-top:6px;
+  font-variant-numeric:tabular-nums;color:#0F172A;
+}
+.timer.warn{color:var(--amber)}
+.timer.danger{color:var(--rose)}
+.timer-sub{font-size:11.5px;color:var(--muted-2);margin-top:4px;font-weight:600;height:16px}
+.progress{
+  height:9px;background:#EBF0F8;border-radius:99px;overflow:hidden;margin-top:18px;width:100%;
+}
+.progress i{
+  display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#60A5FA,#2563EB);
+  transition:width .35s linear, background .3s;
+}
+.progress i.warn{background:linear-gradient(90deg,#FBBF24,#F59E0B)}
+.progress i.danger{background:linear-gradient(90deg,#FB7185,#E11D48)}
+.timer-foot{display:flex;justify-content:space-between;width:100%;margin-top:7px;font-size:10.5px;color:var(--muted-2);font-weight:620}
+
+/* prep memo */
+.memo-lab{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 7px}
+textarea{
+  width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;
+  font-size:14px;line-height:1.65;resize:vertical;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+textarea:focus{border-color:#8DB2FF;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+textarea::placeholder{color:#A9B4C6}
+.memo{min-height:132px;background:
+  repeating-linear-gradient(180deg,transparent 0 27px,#F1F5FB 27px 28px);
+  line-height:28px;font-size:13.5px;padding:5px 14px;background-attachment:local}
+
+/* answer stage */
+.rec-zone{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px}
+.mic{
+  position:relative;width:94px;height:94px;border-radius:50%;
+  background:linear-gradient(160deg,#3B82F6,#1D4ED8 70%,#1E3A8A);
+  color:#fff;display:grid;place-items:center;
+  box-shadow:0 16px 32px -16px rgba(29,78,216,.95), 0 0 0 1px rgba(255,255,255,.18) inset;
+  transition:transform .14s ease, background .2s;
+}
+.mic svg{width:34px;height:34px}
+.mic:active{transform:scale(.965)}
+.mic.rec{background:linear-gradient(160deg,#FB7185,#E11D48 72%,#9F1239);box-shadow:0 16px 32px -16px rgba(225,29,72,.95)}
+.mic.rec::before,.mic.rec::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(225,29,72,.35);
+  animation:pulse 1.9s ease-out infinite;
+}
+.mic.rec::after{animation-delay:.9s}
+@keyframes pulse{0%{transform:scale(.96);opacity:.9}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+.mic-hint{font-size:12px;color:var(--muted);margin-top:11px;font-weight:630;text-align:center;line-height:1.5;min-height:18px}
+.mic-hint b{color:var(--brand-2);font-weight:750}
+.live{
+  width:100%;margin-top:12px;border:1px dashed #C7DAFF;background:#F7FAFF;border-radius:12px;
+  padding:10px 12px;font-size:12.5px;color:var(--brand-ink);line-height:1.6;min-height:0;display:none;
+}
+.live.show{display:block}
+.live .lv-lab{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#7C9BE0;margin-bottom:3px}
+
+.answer-box{margin-top:14px}
+.answer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.wc{font-size:11px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+#answerText{min-height:168px;font-size:14px;line-height:1.7}
+
+.notice{
+  display:flex;gap:8px;align-items:flex-start;background:#F8FAFF;border:1px solid #E3ECFB;
+  border-radius:12px;padding:10px 12px;font-size:11.5px;color:#4B5B78;line-height:1.55;margin-top:10px;
+}
+.notice b{color:var(--brand-2);font-weight:750}
+.notice.warn{background:var(--amber-soft);border-color:#F7E2C0;color:#8A4B08}
+.notice.warn b{color:#8A4B08}
+
+/* ---------- result ---------- */
+.score-hero{
+  background:linear-gradient(150deg,#14224A 0%, #1D3FA8 55%, #2563EB 100%);
+  border-radius:var(--r-lg);padding:20px 18px 18px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 20px 44px -26px rgba(29,78,216,.95);
+}
+.score-hero::after{
+  content:"";position:absolute;right:-60px;bottom:-90px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, rgba(255,255,255,.18), rgba(255,255,255,0) 68%);
+}
+.sh-top{display:flex;align-items:center;gap:14px}
+.ring{width:96px;height:96px;flex:0 0 auto;position:relative}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.22)}
+.ring .val{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}
+.ring .in b{font-size:27px;font-weight:820;letter-spacing:-0.05em;font-variant-numeric:tabular-nums}
+.ring .in span{font-size:9.5px;opacity:.7;font-weight:700;letter-spacing:.02em}
+.sh-txt{min-width:0}
+.sh-txt .grade{font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.75}
+.sh-txt h2{margin:3px 0 0;font-size:18px;font-weight:780;letter-spacing:-0.03em;line-height:1.3}
+.sh-txt p{margin:6px 0 0;font-size:11.5px;line-height:1.55;opacity:.84}
+.sh-meta{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.sh-meta span{
+  font-size:10.5px;font-weight:660;background:rgba(255,255,255,.15);padding:4px 9px;border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+
+.rubric{display:flex;flex-direction:column;gap:11px}
+.rub-row{display:flex;flex-direction:column;gap:5px}
+.rub-top{display:flex;align-items:baseline;justify-content:space-between;font-size:12px}
+.rub-top b{font-weight:730;letter-spacing:-0.02em}
+.rub-top span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
+.rub-bar{height:7px;border-radius:99px;background:#EEF2F8;overflow:hidden}
+.rub-bar i{display:block;height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.rub-bar i.c1{background:linear-gradient(90deg,#60A5FA,#2563EB)}
+.rub-bar i.c2{background:linear-gradient(90deg,#5EEAD4,#0D9488)}
+.rub-bar i.c3{background:linear-gradient(90deg,#C4B5FD,#7C3AED)}
+.rub-bar i.c4{background:linear-gradient(90deg,#FCD34D,#D97706)}
+
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:#F8FAFF;border:1px solid #EAF0FA;border-radius:12px;padding:10px}
+.metric b{display:block;font-size:15.5px;font-weight:790;letter-spacing:-0.035em;font-variant-numeric:tabular-nums}
+.metric span{font-size:10px;color:var(--muted);font-weight:640}
+.metric em{font-size:9.5px;font-style:normal;color:var(--muted-2);display:block;margin-top:1px}
+
+.kw-grid{display:flex;flex-wrap:wrap;gap:6px}
+.kw{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:660;border:1px solid transparent;letter-spacing:-0.01em;
+}
+.kw.hit{background:var(--teal-soft);color:#0B7267;border-color:#C7EDE7}
+.kw.hit::before{content:"✓";font-size:10px;font-weight:900}
+.kw.miss{background:#F7F9FC;color:#93A0B4;border:1px dashed #DCE3EE}
+.kw.miss::before{content:"·";font-size:14px;font-weight:900;line-height:0}
+
+.advice{display:flex;flex-direction:column;gap:9px}
+.adv{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.adv .n{
+  flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:var(--brand-soft);color:var(--brand-2);
+  display:grid;place-items:center;font-size:10.5px;font-weight:800;margin-top:1px;
+}
+.adv.good .n{background:var(--teal-soft);color:var(--teal)}
+.adv.warn .n{background:var(--amber-soft);color:var(--amber)}
+
+.model-card{margin-top:2px}
+.model-en{
+  font-family:var(--serif);font-size:14.5px;line-height:1.72;color:#16223B;white-space:pre-wrap;
+}
+.model-en mark{background:#FFF3C4;color:inherit;padding:0 1px;border-radius:3px}
+.exp{display:flex;flex-direction:column;gap:7px;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.exp-row{display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.45}
+.exp-row b{font-weight:720;color:var(--brand-ink);font-family:var(--serif);font-size:13.5px}
+.exp-row span{color:var(--muted);font-size:11.5px}
+
+.correct{display:flex;flex-direction:column;gap:8px}
+.corr{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff}
+.corr .cb{font-size:12px;color:var(--rose);text-decoration:line-through;text-decoration-color:rgba(190,18,60,.4);line-height:1.55}
+.corr .ca{font-size:12.5px;color:#0B7267;margin-top:4px;line-height:1.55}
+.corr .cw{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+.ai-card{border:1px solid #DDD6FE;background:linear-gradient(180deg,#FBFAFF,#F7F4FF);border-radius:var(--r-lg);padding:16px}
+.ai-head{display:flex;align-items:center;gap:8px}
+.ai-orb{
+  width:26px;height:26px;border-radius:9px;background:linear-gradient(140deg,#8B5CF6,#6D28D9);
+  display:grid;place-items:center;color:#fff;font-size:12px;box-shadow:0 6px 14px -8px rgba(109,40,217,.9)
+}
+.ai-body{font-size:12.5px;line-height:1.65;color:var(--ink-2);white-space:pre-wrap}
+.ai-loading{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--violet);font-weight:650}
+.spinner{
+  width:16px;height:16px;border-radius:50%;border:2px solid rgba(109,40,217,.2);border-top-color:#6D28D9;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* history */
+.hitem{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.hitem:last-child{border-bottom:0}
+.hscore{
+  width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:14.5px;font-weight:800;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;
+}
+.hscore.a{background:var(--teal-soft);color:#0B7267}
+.hscore.b{background:var(--brand-soft);color:var(--brand-2)}
+.hscore.c{background:var(--amber-soft);color:var(--amber)}
+.hscore.d{background:var(--rose-soft);color:var(--rose)}
+.hitem .hq{font-size:12.5px;line-height:1.45;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.hitem .hm{font-size:10.5px;color:var(--muted-2);margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* settings */
+.field{margin-top:15px}
+.field label{display:block;font-size:11.5px;font-weight:730;color:var(--ink-2);margin-bottom:6px;letter-spacing:-0.01em}
+.field .hint{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.input{
+  width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;
+  font-size:13.5px;outline:none;transition:border-color .15s, box-shadow .15s;
+}
+.input:focus{border-color:#8DB2FF;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%2364748B' stroke-width='1.6' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.seg{display:flex;background:#F2F5FA;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;height:36px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--brand-2);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.switch:last-child{border-bottom:0}
+.switch .s-t{font-size:12.5px;font-weight:680;letter-spacing:-0.01em}
+.switch .s-d{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.tog{
+  position:relative;width:46px;height:28px;border-radius:99px;background:#DDE4EF;flex:0 0 auto;
+  transition:background .18s;
+}
+.tog::after{
+  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(15,23,42,.2);transition:transform .18s cubic-bezier(.3,.8,.3,1);
+}
+.tog.on{background:var(--brand)}
+.tog.on::after{transform:translateX(18px)}
+
+/* misc */
+.divider{height:1px;background:var(--line-2);margin:16px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:12px;border-bottom:1px solid var(--line-2)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:700;font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.empty .e-ico{font-size:26px;display:block;margin-bottom:8px;opacity:.5}
+.footer-note{text-align:center;font-size:10.5px;color:var(--muted-2);line-height:1.6;margin:22px 0 0}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + var(--safe-b));transform:translate(-50%,14px);
+  background:#101B33;color:#fff;font-size:12.5px;font-weight:640;padding:11px 16px;border-radius:12px;
+  z-index:90;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;max-width:min(430px,88vw);
+  text-align:center;line-height:1.45;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mask{
+  position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:60;display:none;
+  align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);
+}
+.mask.show{display:flex}
+.sheet{
+  width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + var(--safe-b));
+  max-height:86dvh;overflow:auto;animation:up .26s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.grab{width:38px;height:4px;border-radius:99px;background:#DCE3EE;margin:0 auto 12px}
+.hero-mini{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:359px){
+  .hero h1{font-size:22px}
+  .timer{font-size:52px}
+  .mode .m-time{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+  <main class="view" id="view"></main>
+</div>
+<div id="overlay"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">이 앱은 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+<script>
+/* ============================================================
+   대구광역시 초등교사 임용 2차 · 영어면접 문제 은행
+   공고 제2025-612호(3일차 영어수업실연 5점 + 영어면접 5점) 기준
+   ============================================================ */
+'use strict';
+
+const AREAS = [
+  { id:'all',           name:'전체',              short:'전체' },
+  { id:'teaching',      name:'초등영어 교수·학습', short:'교수·학습' },
+  { id:'daegu',         name:'대구 시책·미래교육', short:'대구 시책' },
+  { id:'communication', name:'협력수업·학부모 소통', short:'협력·소통' },
+  { id:'identity',      name:'교직관·자기성찰',    short:'교직관' }
+];
+
+const PRESETS = [
+  { id:'real',  name:'실전 모드',   icon:'🎯', prep:300, answer:300, desc:'구상 5분 · 답변 5분', sum:'10분' },
+  { id:'focus', name:'집중 모드',   icon:'🧠', prep:120, answer:180, desc:'구상 2분 · 답변 3분', sum:'5분' },
+  { id:'quick', name:'즉답 순발력', icon:'⚡', prep:30,  answer:120, desc:'준비 30초 · 답변 2분', sum:'2분 30초' },
+  { id:'free',  name:'자유 연습',   icon:'🌱', prep:null, answer:null, desc:'시간 제한 없이', sum:'∞' }
+];
+
+/* k: [단어, 한국어 뜻] — 답변에서 확인하는 핵심 개념 */
+const QUESTIONS = [
+  /* ---------------- 1. 초등영어 교수·학습 ---------------- */
+  {
+    id:'T1', area:'teaching',
+    tags:['말하기 불안','정의적 요인'],
+    q:"Many elementary school students feel anxious about speaking English in class and stay silent even when they know the answer. As an English teacher, what three practical strategies would you use to lower their anxiety and build speaking confidence?",
+    ko:"말하기 불안으로 침묵하는 학생들의 정의적 여과(affective filter)를 낮추고 발화 자신감을 길러 주는 실천 방안 3가지를, 구체적인 교실 활동과 함께 제시하는 문항입니다. ‘전략 3가지 + 구체적 활동’이 채점의 핵심입니다.",
+    cond:'3가지 전략 + 각 전략의 구체적 교실 활동',
+    condN:3,
+    k:[['affective filter','정의적 여과'],['confiden','자신감'],['mistake','실수 허용'],['pair','짝활동'],['role-play','역할극'],['praise','칭찬'],['recast','리캐스트(간접 교정)'],['safe','안전한 분위기'],['small group','소집단']],
+    hints:[
+      '도입: “I will use three strategies to lower students’ affective filter.”',
+      '전략마다 [근거 이론 1개] + [교실 장면 1개]를 짝지어 말하면 구체성이 살아납니다.',
+      '마무리: “These small successes will build their confidence and help them see English as a tool for communication, not a test.”'
+    ],
+    model:`Thank you for the question. To help anxious students speak, I will use three strategies to lower the affective filter.
+
+First, I will build a mistake-friendly classroom culture. At the beginning of the year, we agree on a class rule: "Mistakes are proof that you are trying," and I share my own English mistakes, so students see that accuracy is not the price of speaking and feel safe enough to try.
+
+Second, I will start every lesson with low-stake pair work and small-group tasks such as information-gap activities and short role-plays with sentence frames. A quiet student can succeed with one line first, and success in a pair is much easier than success in front of the whole class.
+
+Third, I will give feedback through recasting rather than correction. When a student says "He go to school," I respond, "Yes, he goes to school," and praise the message, not the grammar.
+
+These small successes will build their confidence and help them see English as a tool for communication, not a test. That's all. Thank you.`,
+    modelKo:'실수를 허용하는 학급 규칙으로 심리적 안전감을 만들고, 문장 틀을 준 짝 활동으로 작은 성공을 경험하게 하며, 직접 교정 대신 리캐스트로 의미를 먼저 칭찬한다는 3단 구조입니다.',
+    expr:[['lower the affective filter','정의적 여과를 낮추다'],['low-stake pair work','부담 없는 짝 활동'],['praise the message, not the grammar','문법이 아니라 내용을 칭찬하다']]
+  },
+  {
+    id:'T2', area:'teaching',
+    tags:['수준별 지도','혼합 능력'],
+    q:"Elementary English classes include students at very different levels, from those who already read English books to those who still struggle with the alphabet. How would you design instruction so that every student experiences growth? Give three strategies.",
+    ko:"상·하 수준 차가 큰 학급에서 모든 학생이 성장하도록 수업을 설계하는 방안 3가지를 묻습니다. 같은 목표를 유지하면서 지원과 도전의 정도를 달리하는 ‘과제 층화’가 핵심 개념입니다.",
+    cond:'3가지 방안 + 구체적 과제·활동 예시',
+    condN:3,
+    k:[['tiered','층화 과제'],['level','수준'],['group','모둠'],['station','스테이션'],['sentence frame','문장 틀'],['scaffold','발판'],['exit ticket','출구표'],['feedback','피드백'],['challenge','도전 과제']],
+    hints:[
+      '핵심 문장: “Keep one communicative goal, and vary the support and the challenge.”',
+      '구체 예시는 한 차시 표현(예: “Can I have some water?”)을 정해 상·하위 과제를 대비시키면 좋습니다.',
+      '평가로 마무리: “Support should follow evidence, not labels.”'
+    ],
+    model:`Thank you for the question. In a class with very different levels, my goal is to keep one topic and one communicative goal while varying the support and the challenge.
+
+First, I will use tiered tasks built on the same situation. For example, in a lesson on "Can I have some water?", beginner groups use a picture menu and a sentence frame, while advanced groups order for a whole table and handle a problem in the order.
+
+Second, I will use flexible grouping and learning stations: a teacher-led station for guided practice, a pair station for a role-play, and an independent station with a short listening task. Students move by readiness for that lesson, not by a fixed label.
+
+Third, I will check understanding with a quick exit ticket at the end and give descriptive feedback to each group, so that scaffolding follows evidence, not labels.
+
+When every student works at the edge of their own ability, the gap becomes a starting point rather than a limit. That's all. Thank you.`,
+    modelKo:'하나의 의사소통 목표를 두고 과제만 층화하고, 준비도에 따른 유연한 모둠과 스테이션 수업을 운영하며, 출구표로 확인해 근거에 따라 지원한다는 구성입니다.',
+    expr:[['tiered tasks','층화 과제'],['flexible grouping','유연한 모둠 편성'],['at the edge of their own ability','각자 능력의 한계 지점에서']]
+  },
+  {
+    id:'T3', area:'teaching',
+    tags:['스토리텔링','스키마 활성화'],
+    q:"How would you activate students' background knowledge, or schema, before reading a picture book in an elementary English class? Give three specific activities.",
+    ko:"그림책 읽기 전에 학생의 배경지식(스키마)을 활성화하는 구체적 활동 3가지를 묻습니다. 예측하기, 경험 연결하기, 핵심 어휘 사전 지도가 대표적인 답안 축입니다.",
+    cond:'3가지 구체적 활동 + 수업 장면',
+    condN:3,
+    k:[['picture walk','그림 훑어보기'],['predict','예측하기'],['experience','경험 연결'],['sentence frame','문장 틀'],['key word','핵심 어휘'],['word web','단어 그물'],['gesture','제스처'],['curiosity','호기심'],['prior knowledge','사전 지식']],
+    hints:[
+      '읽기 전(pre-reading) 활동임을 분명히 밝히고 시작하세요.',
+      '활동마다 학생이 실제로 하는 말(English)을 한 문장씩 인용하면 생생합니다.',
+      '마무리: “Their own words and experiences belong in the lesson.”'
+    ],
+    model:`Thank you for the question. Before reading, I want to activate students' prior knowledge and connect the story to what they already know, so I use three schema-building activities.
+
+First, I do a picture walk. We look at the cover and a few illustrations, and students predict with simple questions: "Who is this? Where are they? What will happen?" Predictions give them a reason to read.
+
+Second, I use personal experience questions linked to the theme. Before a book about a lost toy, students talk in pairs about a time they lost something, using a sentence frame such as "I lost my ___ and I felt ___."
+
+Third, I pre-teach five or six key words through realia, gestures, and a word web, and I let students add words they already know to the same web.
+
+When students see that their own words and experiences belong in the lesson, they read with curiosity instead of anxiety. That's all. Thank you.`,
+    modelKo:'표지와 그림으로 예측하는 picture walk, 주제와 연결된 개인 경험 나누기, 실물·제스처·단어 그물로 핵심 어휘를 미리 다지는 세 활동을 제시합니다.',
+    expr:[['picture walk','그림 훑어보기'],['realia','실물 자료'],['a reason to read','읽을 이유']]
+  },
+  {
+    id:'T4', area:'teaching',
+    tags:['게임 활동','과열·소외 지도'],
+    q:"English games can raise energy, but in some classes a few students dominate and get overly excited while others are left out. How would you manage a game activity so that it stays fair, safe, and productive? Give two or three strategies.",
+    ko:"게임 활동에서 일부 학생이 과열되고 다른 학생이 소외되는 상황을 관리하는 방안을 묻습니다. 규칙·신호의 사전 약속, 모든 학생에게 역할 부여, 즉각적 모니터링과 조정이 핵심입니다.",
+    cond:'2~3가지 방안 + 구체적 규칙·역할 예시',
+    condN:3,
+    k:[['rule','규칙'],['signal','신호'],['role','역할'],['cooperat','협력'],['monitor','순회 관찰'],['team','모둠'],['fair','공정'],['reflect','성찰'],['quiet','조용한 학생']],
+    hints:[
+      '문제 상황을 ‘활동 설계의 문제’로 재정의하면 전문성이 드러납니다.',
+      '역할 예시(발화자·기록자·시간지기·격려자)를 영어로 또박또박 말하세요.',
+      '마무리: “A good game ends with learning, not with noise.”'
+    ],
+    model:`Thank you for the question. Games work only when every student has a real role, so I plan three things before the activity starts.
+
+First, I set the rules and the volume signal together with the class. We practice "voices at level two," and when I raise my hand, everyone stops and copies me. Clear routines keep the game fair and prevent most problems before they begin.
+
+Second, I give every student a task. In a team game, each member has a role such as speaker, recorder, timekeeper, or encourager, and we give points for cooperation as well as for correct answers. This keeps the loudest student from carrying the team and gives a quiet student a safe way to participate.
+
+Third, I monitor and intervene in the moment. If one team is dominating, I pause, praise the teams that are waiting and listening, and change the grouping for the next round. Afterwards, we reflect for one minute: what helped our team learn?
+
+A good game ends with learning, not with noise. That's all. Thank you.`,
+    modelKo:'학급과 함께 규칙과 소리 신호를 정해 연습하고, 발화자·기록자·시간지기 등 모든 학생에게 역할과 협력 점수를 부여하며, 과열 시 즉시 멈추고 칭찬과 모둠 재편으로 조정합니다.',
+    expr:[['volume signal','소리 조절 신호'],['points for cooperation','협력 점수'],['in the moment','그 순간에 즉시']]
+  },
+  {
+    id:'T5', area:'teaching',
+    tags:['어휘 지도','기억 유지'],
+    q:"Students often learn new English words for a test and forget them a week later. How would you help elementary students remember and actually use new vocabulary? Give three strategies.",
+    ko:"시험 직후 잊히는 어휘를 오래 기억하고 실제로 사용하게 하는 방안 3가지를 묻습니다. 맥락 제시, 반복적 인출 연습, 의사소통 과제에서의 사용이 핵심 축입니다.",
+    cond:'3가지 전략 + 구체적 활동',
+    condN:3,
+    k:[['context','맥락'],['retriev','인출'],['repeat','반복'],['word wall','단어 벽'],['word book','단어장'],['game','게임'],['communicat','의사소통'],['use','사용'],['review','복습']],
+    hints:[
+      '“단어 목록 암기”와 대비되는 방법임을 분명히 하세요.',
+      '5분 게임(what’s missing, odd one out)처럼 짧고 자주 하는 활동을 예로 드세요.',
+      '마무리: “When a word becomes a tool for communication, students own it.”'
+    ],
+    model:`Thank you for the question. Vocabulary stays when students meet it many times in meaningful situations, so I plan for repetition with purpose.
+
+First, I present new words in context, not as a list. Students meet "delicious" in a short story about a lunch box, hear it in my voice, and see a picture, so the word is attached to a situation and a feeling.
+
+Second, I plan repeated retrieval, not repeated copying. We use a word wall, five-minute games such as "What's missing?" and "Odd one out," and a personal word book where students draw a picture and write their own example sentence.
+
+Third, I connect the words to speaking tasks, so students use them to do something: order food, describe a friend, or solve a problem in a pair. We also start the next class with a two-minute review game, so the words come back.
+
+When a word becomes a tool for communication, students do not just memorize it — they make it their own. That's all. Thank you.`,
+    modelKo:'단어를 이야기 맥락 속에서 제시하고, 단어 벽과 5분 게임·개인 단어장으로 반복 인출하며, 음식 주문·친구 묘사 같은 말하기 과제에서 실제로 쓰게 한다는 답안입니다.',
+    expr:[['repeated retrieval','반복적 인출'],['in context','맥락 속에서'],['make it their own','자기 것으로 만들다']]
+  },
+  {
+    id:'T6', area:'teaching',
+    tags:['과정중심평가','말하기 평가'],
+    q:"Speaking is difficult to assess fairly in a large elementary class. How would you assess students' English speaking in a way that is practical, fair, and helpful for learning? Give two or three strategies.",
+    ko:"대규모 학급에서 말하기를 실용적·공정하게, 그리고 배움에 도움이 되도록 평가하는 방안을 묻습니다. 사전 루브릭 공유, 수업 중 관찰 체크리스트, 자기평가·녹음 포트폴리오가 핵심입니다.",
+    cond:'2~3가지 방안 + 평가 도구 예시',
+    condN:3,
+    k:[['rubric','루브릭'],['checklist','체크리스트'],['observ','관찰'],['self-assessment','자기평가'],['peer','동료평가'],['recording','녹음'],['feedback','피드백'],['growth','성장']],
+    hints:[
+      '평가를 ‘수업 후 점수’가 아니라 ‘수업 중 피드백’으로 옮기는 관점을 보여 주세요.',
+      '아이 눈높이 루브릭(3단계 그림) 예시를 영어로 짧게 인용하면 좋습니다.',
+      '마무리: “Assessment becomes feedback for the next lesson, not a label.”'
+    ],
+    model:`Thank you for the question. I want assessment to be practical for me and useful for students, so I use three strategies.
+
+First, I share a child-friendly rubric before the activity. Instead of a score, students see three statements: "I can say it with help," "I can say it in a sentence," and "I can keep the conversation going." When students know the target, they aim for it.
+
+Second, I assess during pair work with a simple observation checklist on a tablet or a clipboard. I walk around, listen to four or five pairs each lesson, and record one strength and one next step, so assessment happens during learning rather than after it.
+
+Third, I collect evidence over time through short audio recordings, self-assessment, and peer feedback. Students record a thirty-second role-play, listen to an earlier recording, and notice their own growth.
+
+Assessment then becomes feedback for the next lesson, not a label for the student. That's all. Thank you.`,
+    modelKo:'학생 눈높이의 3단계 루브릭을 미리 공유하고, 짝 활동 중 관찰 체크리스트로 강점과 다음 단계를 기록하며, 30초 녹음과 자기평가로 성장을 확인하게 한다는 답안입니다.',
+    expr:[['child-friendly rubric','학생 눈높이 루브릭'],['observation checklist','관찰 체크리스트'],['one strength and one next step','강점 하나와 다음 단계 하나']]
+  },
+
+  /* ---------------- 2. 대구 시책·미래교육 ---------------- */
+  {
+    id:'D1', area:'daegu',
+    tags:['IB PYP','탐구수업'],
+    q:"Daegu has been leading IB education in Korea. How would you connect the IB PYP inquiry approach to your elementary English lessons? Give three specific ways.",
+    ko:"대구의 IB PYP 탐구 접근을 초등 영어 수업에 연결하는 방안 3가지를 묻습니다. 중심 아이디어·핵심 개념으로 단원을 설계하고, 학생 주도성(선택·질문)을 부여하며, 학습자상과 연결한 성찰로 마무리하는 구조가 고득점 답안입니다.",
+    cond:'3가지 방안 + PYP 요소(중심 아이디어·핵심 개념·학습자상 등)',
+    condN:3,
+    k:[['central idea','중심 아이디어'],['key concept','핵심 개념'],['inquir','탐구'],['agency','주도성'],['choice','선택'],['question','질문'],['reflect','성찰'],['learner profile','학습자상'],['scaffold','발판']],
+    hints:[
+      '도입에서 “Inquiry means students use English to ask and answer real questions.”로 프레임을 잡으세요.',
+      '중심 아이디어 예시(동물의 생존 방식)를 하나 들어 개념-표현 연결을 보여 주세요.',
+      '마무리: “English becomes the language of their thinking.”'
+    ],
+    model:`Thank you for the question. In an English lesson, inquiry means students use English to ask and answer real questions, so I connect PYP in three ways.
+
+First, I plan around a central idea and key concepts rather than a list of expressions. For a unit on animals, the central idea might be "Animals survive in different ways," and students explore form, function, and connection while practicing "It has...," "It can...," and "It lives...".
+
+Second, I give students agency and choice. They choose an animal, choose how to present it, and write their own inquiry questions on a wonder wall. My role is to model questions and provide language scaffolding, not to give answers.
+
+Third, I close with reflection linked to the learner profile. Students say or write one sentence: "I was an inquirer because I asked..."
+
+English becomes the language of their thinking, and the inquiry gives them something worth saying. That's all. Thank you.`,
+    modelKo:'중심 아이디어와 핵심 개념 중심으로 단원을 설계하고, 동물 선택·발표 방식 선택·질문 작성으로 주도성을 부여하며, 학습자상과 연결한 한 문장 성찰로 마무리합니다.',
+    expr:[['central idea','중심 아이디어'],['give students agency','학생에게 주도성을 부여하다'],['language scaffolding','언어적 발판']]
+  },
+  {
+    id:'D2', area:'daegu',
+    tags:['질문하는 교실','발문'],
+    q:"Daegu encourages a 'classroom of questions.' In many English classes, however, only a few confident students ask questions. How would you build a classroom where all students ask questions in English? Give three strategies.",
+    ko:"일부 학생만 질문하는 영어 수업에서 모든 학생이 영어로 질문하도록 만드는 방안 3가지를 묻습니다. 질문 문장 틀의 명시적 지도, 모든 학생이 참여하는 구조(생각-짝-나누기, 원더 월), 질문에 대한 교사의 가치 부여가 핵심입니다.",
+    cond:'3가지 전략 + 구체적 질문 표현·활동',
+    condN:3,
+    k:[['question stem','질문 문장 틀'],['think-pair-share','생각-짝-나누기'],['wonder wall','원더 월'],['wait time','대기 시간'],['safe','안전'],['model','시범'],['valu','가치 부여'],['every student','모든 학생']],
+    hints:[
+      '질문도 ‘가르쳐야 하는 언어 기능’이라는 관점을 먼저 밝히세요.',
+      '실제 문장 예: “What does ___ mean?”, “Why do you think ___?”',
+      '마무리: “When questions are rewarded with attention, more students ask them.”'
+    ],
+    model:`Thank you for the question. A classroom of questions begins with safety and scaffolds, so I use three strategies.
+
+First, I teach question-making explicitly. Students keep a question bank in their notebooks with question stems such as "What does ___ mean?", "Why do you think ___?", and "Can you say that again?", and we practice them in a thirty-second pair drill until they are automatic.
+
+Second, I use structures that make asking normal and low-risk. With think-pair-share and a wonder wall, every student writes one question on a sticky note before anyone speaks aloud. I model my own question first, then I read several anonymously and we answer them together. Giving three to five seconds of wait time also makes a real difference.
+
+Third, I respond to questions as valuable, not as interruptions. When a student asks something unexpected, I say "That is a great question," and we look it up together.
+
+When questions are rewarded with attention, more students ask them. That's all. Thank you.`,
+    modelKo:'질문 문장 틀을 노트에 두고 30초 짝 연습으로 자동화하고, 생각-짝-나누기와 원더 월로 모든 학생이 먼저 질문을 적게 하며, 예상 밖 질문을 칭찬하고 함께 찾아봄으로써 질문에 가치를 부여합니다.',
+    expr:[['question stems','질문 문장 틀'],['wonder wall','질문 게시판'],['wait time','대기 시간']]
+  },
+  {
+    id:'D3', area:'daegu',
+    tags:['AI 디지털교과서','에듀테크'],
+    q:"AI digital textbooks and edtech tools are spreading in elementary English classes. How would you use them to improve learning without losing the human side of teaching? Give three strategies.",
+    ko:"AI 디지털교과서·에듀테크를 활용하되 교사의 인간적 연결(High-Touch)을 잃지 않는 방안 3가지를 묻습니다. 개별화 연습, 데이터를 형성평가 근거로 활용, 화면 이후의 상호작용·디지털 시민성 지도가 축입니다.",
+    cond:'3가지 전략 + High-Touch 관점',
+    condN:3,
+    k:[['individual','개별화'],['pronunciation','발음'],['adaptive','적응형'],['data','데이터'],['dashboard','대시보드'],['formative','형성평가'],['high-touch','하이터치'],['interaction','상호작용'],['digital citizen','디지털 시민성']],
+    hints:[
+      '“기술=연습과 근거, 교사=관계와 판단”이라는 역할 구분으로 시작하면 명확합니다.',
+      '데이터를 서열이 아닌 지원 계획으로 쓴다고 강조하세요.',
+      '마무리: “Technology should shorten the distance to English, not to the teacher.”'
+    ],
+    model:`Thank you for the question. I see technology as a tool for practice and evidence, and the teacher as the one who builds relationship, so I use three strategies.
+
+First, I use AI tools for individualized practice that a single teacher cannot provide: pronunciation feedback for each student, adaptive vocabulary review, and short speaking missions that students can repeat without embarrassment.
+Second, I use the data as formative evidence, not as a ranking. The dashboard tells me who needs help with a specific sound or phrase, and I use that to plan tomorrow's small-group support.
+
+Third, I protect high-touch time and real interaction. After every screen activity, students talk to a partner or to me, explain what they learned, and reflect on how they used the device. I also teach digital citizenship explicitly, such as screen time and respectful online language.
+
+Technology should shorten the distance between a student and English, not between a student and the teacher. That's all. Thank you.`,
+    modelKo:'AI로 발음·어휘 개별 연습을 제공하고, 대시보드 데이터를 서열이 아닌 내일의 소집단 지원 근거로 쓰며, 화면 활동 뒤에는 반드시 짝·교사와 말하고 성찰하는 하이터치 시간을 지킵니다.',
+    expr:[['adaptive vocabulary review','적응형 어휘 복습'],['formative evidence','형성평가 근거'],['high-touch time','인간적 접촉 시간']]
+  },
+  {
+    id:'D4', area:'daegu',
+    tags:['다문화','이중언어'],
+    q:"Your class includes students from multicultural and bilingual families. How would you support their English learning and help them feel that their language and culture are an asset? Give three strategies.",
+    ko:"다문화·이중언어 가정 학생의 영어 학습을 지원하고, 그들의 언어와 문화가 자산임을 느끼게 하는 방안 3가지를 묻습니다. 시각 자료·문장 틀·모국어 허용, 버디 제도와 역할 부여, 문화를 수업 내용으로 다루기가 핵심입니다.",
+    cond:'3가지 방안 + 구체적 지원 장면',
+    condN:3,
+    k:[['visual','시각 자료'],['sentence frame','문장 틀'],['first language','모국어'],['bilingual','이중언어'],['buddy','버디'],['role','역할'],['culture','문화'],['identity','정체성'],['inclus','포용']],
+    hints:[
+      '모국어를 ‘걸림돌’이 아니라 ‘디딤돌’로 규정하는 한 문장을 넣으세요.',
+      '버디·역할 부여는 소외 예방과 발화 기회를 동시에 준다는 점을 설명하세요.',
+      '마무리: “When a student’s identity is welcomed, participation grows.”'
+    ],
+    model:`Thank you for the question. For students from multicultural families, English class can be a place of confidence or of shame, so I plan three things.
+
+First, I provide language support with visuals, gestures, and sentence frames, and I allow the use of their first language for thinking and for clarifying meaning. A bilingual glossary in their notebook is a bridge, not a crutch.
+
+Second, I build a buddy system and small-group routines so that a new student always has one named partner and one clear role. This is a simple inclusive routine that lowers anxiety and prevents isolation.
+
+Third, I treat their language and culture as content. Students can teach the class a greeting, a song, or a festival from their family's culture in simple English, and we add those words to our word wall.
+
+When a student's identity is welcomed in the lesson, motivation and participation grow. That's all. Thank you.`,
+    modelKo:'그림·문장 틀과 모국어 허용으로 의미를 잡게 하고, 버디와 역할 부여로 소외를 막으며, 가정의 인사말·노래·축제를 영어 수업 내용으로 초대해 정체성을 환영합니다.',
+    expr:[['a bridge, not a crutch','목발이 아닌 다리'],['named partner','짝을 정해 준 동반자'],['identity is welcomed','정체성이 환영받는']]
+  },
+  {
+    id:'D5', area:'daegu',
+    tags:['기초학력','1수업 2교사제'],
+    q:"Daegu runs a 'one class, two teachers' system and a basic academic skills support plan. How would you use a co-teacher to guarantee basic English skills for lower-level students? Give three strategies.",
+    ko:"1수업 2교사제 협력교사와 함께 기초학력이 부족한 학생의 영어 기초를 보장하는 방안 3가지를 묻습니다. 조기 진단과 정보 공유, 활동별 역할 분담(스테이션), 단원 후 공동 점검과 수정이 핵심입니다.",
+    cond:'3가지 전략 + 협력교사와의 구체적 역할 분담',
+    condN:3,
+    k:[['diagnos','진단'],['phonic','파닉스'],['station','스테이션'],['role','역할 분담'],['co-plan','공동 계획'],['consisten','일관성'],['small group','소집단'],['review','점검'],['basic','기초']],
+    hints:[
+      '“지원은 즉흥이 아니라 계획”이라는 문장으로 시작하면 좋습니다.',
+      '스테이션 수업의 3개 코너를 구체적으로 설명하세요.',
+      '마무리: “Two adults who share the same goal.”'
+    ],
+    model:`Thank you for the question. With a co-teacher, the most important thing is that our support is planned, not improvised, so I use three strategies.
+
+First, we co-plan and diagnose early. In the first weeks, we check letter-sound knowledge, sight words, and basic expressions with a short individual check, and we share the results, so both of us know exactly which students need what.
+
+Second, we divide roles by activity. In a station lesson, I lead the speaking station, my co-teacher leads a guided phonics and vocabulary station for the students who need it, and a third independent station uses listening tasks. We agree on the language and the feedback we will use before class, so students hear consistent messages.
+
+Third, we review together after each unit: which students moved, which need small-group support, and what we will change.
+
+Basic skills are guaranteed by consistent small steps and by two adults who share the same goal. That's all. Thank you.`,
+    modelKo:'학기 초 문자-소리 지식과 기본 표현을 짧게 진단해 결과를 공유하고, 스테이션 수업에서 말하기·파닉스·듣기를 역할 분담하며, 단원 후 함께 점검해 다음 계획을 바꿉니다.',
+    expr:[['letter-sound knowledge','문자와 소리의 관계'],['planned, not improvised','즉흥이 아닌 계획된'],['consistent messages','일관된 메시지']]
+  },
+
+  /* ---------------- 3. 원어민 협력수업·학부모 소통 ---------------- */
+  {
+    id:'C1', area:'communication',
+    tags:['Co-teaching','역할 분담'],
+    q:"In co-teaching with a native English teacher, roles can become unclear or conflicts can arise. How would you build an effective partnership and handle disagreement? Give three strategies.",
+    ko:"원어민 교사와의 협력수업에서 역할을 명확히 하고 갈등을 조율하는 방안 3가지를 묻습니다. 사전 공동 계획과 서면 역할 합의, 상호 강점 활용, 갈등 시 ‘학생의 배움’으로 되돌아가기와 사후 성찰이 핵심입니다.",
+    cond:'3가지 전략 + 갈등 조율 방식',
+    condN:3,
+    k:[['co-plan','공동 계획'],['role','역할'],['strength','강점'],['objective','목표'],['disagree','의견 차이'],['private','개별적'],['reflect','성찰'],['respect','존중'],['student learning','학생의 배움']],
+    hints:[
+      '갈등 해결의 기준을 “Which option gives students more speaking time?”처럼 질문형으로 제시하면 설득력이 큽니다.',
+      '원어민: 발음·표현·문화 / 한국인: 발판·학급운영·평가로 강점을 나눠 말하세요.',
+      '마무리: “Respect and a shared goal make co-teaching a real partnership.”'
+    ],
+    model:`Thank you for the question. A good co-teaching partnership is built before the lesson, so I use three practices.
+
+First, we co-plan with clear roles. At the start of each unit, we agree on the learning objective, who leads which part, and who handles materials and assessment. We write it in a short shared plan, so nothing is left to assumption.
+
+Second, we use each other's strengths. The native teacher models pronunciation, natural expressions, and cultural context; I design the scaffolding, manage the class, and connect the lesson to the curriculum and assessment.
+
+Third, when we disagree, we return to student learning. We ask, "Which option gives students more speaking time and clearer feedback?" We try one option for a lesson, then reflect together. We also keep the disagreement private and the classroom consistent for students.
+
+Respect and a shared goal make co-teaching a real partnership, not two lessons in one room. That's all. Thank you.`,
+    modelKo:'단원마다 목표·담당 구간·평가 담당을 짧은 공동 계획서로 합의하고, 원어민은 발음·표현·문화, 한국인 교사는 발판·학급운영·평가로 강점을 나누며, 의견이 갈리면 학생의 말하기 기회를 기준으로 한 차시씩 실험하고 함께 성찰합니다.',
+    expr:[['co-plan','공동으로 계획하다'],['nothing is left to assumption','추측에 맡기지 않다'],['keep the disagreement private','의견 차이는 학생 앞에서 드러내지 않다']]
+  },
+  {
+    id:'C2', area:'communication',
+    tags:['조기 사교육','학부모 소통'],
+    q:"Some parents believe that early private English education is the only way for their child to succeed, and they pressure you to give more tests and homework. How would you communicate with them? Give two or three strategies.",
+    ko:"조기 사교육 의존과 시험·숙제 압박에 대해 학부모와 소통하는 방안을 묻습니다. 공감적 경청, 시험이 아닌 수업 속 성장 근거 제시, 현실적인 가정 학습 루틴 제안과 조기 학습의 위험 설명이 핵심입니다.",
+    cond:'2~3가지 방안 + 구체적 소통 방식',
+    condN:3,
+    k:[['listen','경청'],['acknowledg','인정'],['evidence','근거'],['record','기록'],['home','가정'],['routine','루틴'],['picture book','그림책'],['motivation','동기'],['partnership','동반자 관계']],
+    hints:[
+      '“Behind the pressure is a parent’s worry.”로 시작해 적대감을 없애세요.',
+      '가정 루틴은 10분처럼 아주 작고 구체적으로 제시하세요.',
+      '마무리: “The goal is to protect the child’s love of English.”'
+    ],
+    model:`Thank you for the question. Behind that pressure is a parent's worry about their child's future, so I start from understanding, not from argument.
+
+First, I listen and acknowledge. I ask what they have seen at home and what worries them most. When a parent feels heard, the conversation can move forward.
+
+Second, I show evidence of learning in class rather than more tests. I share a short record of what their child can now do — a pair conversation, a short recording, a piece of writing — and explain how it connects to the curriculum.
+
+Third, I offer a realistic home routine instead of more academy time: ten minutes of listening to a story, reading a picture book together, or playing a word game. I also explain that a heavy early start can reduce motivation and speaking confidence later.
+
+The goal is a partnership that protects the child's love of English. That's all. Thank you.`,
+    modelKo:'학부모의 걱정을 먼저 인정하고, 시험 대신 짝 대화·녹음·쓰기 같은 수업 속 성장 근거를 보여 주며, 학원 시간 대신 10분 가정 루틴을 제안하고 조기 과잉 학습의 위험을 설명합니다.',
+    expr:[['feels heard','자신의 말이 들렸다고 느끼다'],['evidence of learning','배움의 근거'],['protects the child\'s love of English','영어를 좋아하는 마음을 지킨다']]
+  },
+  {
+    id:'C3', area:'communication',
+    tags:['학부모 민원','평가 신뢰'],
+    q:"A parent complains that your English class is 'too easy and not test-focused,' and demands more grammar and vocabulary drills. How would you respond and build trust? Give three strategies.",
+    ko:"‘너무 쉽고 시험 중심이 아니다’라는 학부모의 요구에 어떻게 응답하고 신뢰를 쌓을지 묻습니다. 충분한 경청과 요구의 구체화, 교육과정과 성취기준에 근거한 설명, 아이에게 도움이 되는 절충안과 정기적 소통이 핵심입니다.",
+    cond:'3가지 전략 + 교육과정 근거',
+    condN:3,
+    k:[['listen','경청'],['curriculum','교육과정'],['performance standard','성취기준'],['communica','의사소통'],['evidence','근거'],['compromise','절충안'],['open class','공개수업'],['trust','신뢰'],['progress','성장']],
+    hints:[
+      '요구를 ‘반박’하지 않고 ‘구체화’하는 첫 행동을 보여 주세요.',
+      '2022 개정 교육과정의 의사소통 중심 지향을 근거로 제시하세요.',
+      '마무리: “Trust grows when a parent sees professionalism and care.”'
+    ],
+    model:`Thank you for the question. I would respond with respect for the parent's concern and with clear professional reasoning.
+
+First, I listen fully and thank them for raising it. Then I ask what they hope to see, because "test-focused" can mean different things to different parents.
+
+Second, I explain the curriculum with evidence. In the 2022 revised curriculum, elementary English aims at communication, and the performance standards describe what students can do, such as asking and answering about daily life. I show examples of their child's speaking and explain how the activities build accuracy through use rather than through isolated drills.
+
+Third, I offer a compromise that serves the child: a short weekly review sheet, a vocabulary game for home, and a promise to share progress regularly. I also invite them to an open class so they can see the learning themselves.
+
+Trust grows when a parent sees both professionalism and genuine care for their child. That's all. Thank you.`,
+    modelKo:'학부모의 우려를 충분히 듣고 요구를 구체화한 뒤, 2022 개정 교육과정의 의사소통 중심 성취기준과 아이의 실제 발화 예를 근거로 설명하고, 주간 복습지·가정 어휘 게임·공개수업 초대로 절충합니다.',
+    expr:[['performance standards','성취기준'],['accuracy through use','사용을 통한 정확성'],['open class','공개수업']]
+  },
+  {
+    id:'C4', area:'communication',
+    tags:['학부모 상담','성장 알림'],
+    q:"Many parents cannot understand English well, yet you need to explain their child's English progress. How would you communicate effectively with them? Give three strategies.",
+    ko:"영어를 잘 모르는 학부모에게 자녀의 영어 성장을 효과적으로 전달하는 방안 3가지를 묻습니다. 설명은 한국어·예시는 영어, 언어가 적게 드는 증거(녹음·사진·can-do 체크), 예측 가능한 정기 소통 창구가 핵심입니다.",
+    cond:'3가지 전략 + 구체적 소통 도구',
+    condN:3,
+    k:[['korean','한국어 설명'],['newsletter','학급 소식지'],['recording','녹음'],['photo','사진'],['checklist','체크리스트'],['can do','할 수 있음'],['regular','정기적'],['accessible','접근 가능한'],['partner','동반자']],
+    hints:[
+      '“부모가 이해할 수 있어야 소통”이라는 원칙을 첫 문장에 두세요.',
+      '증거 자료는 언어의 양을 줄이고 정서를 전달합니다.',
+      '마무리: “When parents know what is happening, they become partners.”'
+    ],
+    model:`Thank you for the question. Communication works only when parents can actually understand it, so I use three strategies.
+
+First, I use Korean for explanations and keep English for examples. A short class newsletter in Korean explains what we learned and what parents can do at home, with two or three English expressions they can practice with their child.
+
+Second, I use concrete evidence that needs little language: a thirty-second recording of their child's role-play, a photo of a group activity, or a simple "can do" checklist with a traffic-light mark. Parents can hear and see progress even without English.
+
+Third, I make myself accessible and predictable. I keep a regular consultation window, answer messages within a day, and use the class app for short updates, not only for problems.
+
+When parents know what is happening and how to help, they become partners in the child's learning. That's all. Thank you.`,
+    modelKo:'한국어 소식지로 설명하고 연습할 영어 표현 2~3개를 함께 보내며, 30초 녹음·활동 사진·신호등 표시 can-do 체크로 언어 없이도 성장을 보여 주고, 정해진 상담 시간과 하루 내 답장으로 예측 가능한 소통을 만듭니다.',
+    expr:[['traffic-light mark','신호등 표시'],['accessible and predictable','연락 가능하고 예측 가능한'],["partners in the child's learning",'배움의 동반자']]
+  },
+  {
+    id:'C5', area:'communication',
+    tags:['원어민 협력','생활지도'],
+    q:"Your native English co-teacher uses a different style of classroom management, and students become noisy during his or her part of the lesson. How would you handle this as a team? Give two or three strategies.",
+    ko:"원어민 교사의 생활지도 방식이 달라 수업 중 소란이 생길 때, 팀으로 해결하는 방안을 묻습니다. 비난 없는 사적 대화와 공통 루틴 3가지 합의, 함께 시범 보이며 연습, 수업 중 상호 지원과 사후 성찰이 핵심입니다.",
+    cond:'2~3가지 전략 + 공동 루틴 예시',
+    condN:3,
+    k:[['private','사적 대화'],['routine','공통 루틴'],['signal','신호'],['consisten','일관성'],['model','시범'],['support','지원'],['reflect','성찰'],['without blame','비난 없이'],['security','안정감']],
+    hints:[
+      '학생에게는 ‘하나의 교실’로 보여야 한다는 원칙을 세우세요.',
+      '시작·주의집중·마무리 세 루틴을 함께 정하는 예시가 좋습니다.',
+      '마무리: “Consistency gives students security, and security makes participation possible.”'
+    ],
+    model:`Thank you for the question. Different styles are normal; what matters is that students experience one consistent classroom, so I would handle it as a team.
+
+First, I would talk with my co-teacher privately and without blame. I would describe what I observed, ask how it felt from their side, and we would agree on three shared routines: how to start, how to get attention, and how to finish.
+
+Second, we would make the routines visible and practice them together. A hand signal, a countdown, or a "stop, look, listen" chant works only when both teachers use it the same way, so we model it together at the start of the term.
+
+Third, we would support each other in class. If the class becomes noisy during the native teacher's activity, I step in with the agreed signal rather than correcting in front of students, and afterwards we reflect briefly on what worked.
+
+Consistency between teachers gives students security, and security makes participation possible. That's all. Thank you.`,
+    modelKo:'원어민 교사와 비난 없이 사적으로 관찰한 사실을 나누고 시작·주의집중·마무리 세 루틴을 합의해 함께 시범 보이며, 수업 중에는 합의된 신호로 조용히 지원하고 사후에 짧게 성찰합니다.',
+    expr:[['without blame','비난 없이'],['one consistent classroom','일관된 하나의 교실'],['step in','개입하다']]
+  },
+
+  /* ---------------- 4. 교직관·자기성찰 ---------------- */
+  {
+    id:'I1', area:'identity',
+    tags:['강점·보완점','자기성찰'],
+    q:"What are your greatest strengths and weaknesses as an elementary English teacher, and what are you doing to improve? Give specific examples.",
+    ko:"초등 영어교사로서의 강점과 보완점, 그리고 개선을 위한 구체적 노력을 묻습니다. 강점은 교실 장면으로, 보완점은 근거(수업 영상 등)와 실행 중인 개선책으로 말해야 신뢰가 생깁니다.",
+    cond:'강점·보완점 각각 + 구체적 예시와 개선 노력',
+    condN:2,
+    k:[['strength','강점'],['weakness','보완점'],['model','시범'],['sentence frame','문장 틀'],['reflect','성찰'],['video','수업 영상'],['student talk','학생 발화'],['improve','개선'],['evidence','근거']],
+    hints:[
+      '강점 1개 + 보완점 1개 + 개선 실행 1개로 균형을 잡으세요.',
+      '보완점은 ‘노력 중’으로 끝내지 말고 측정 가능한 실행(예: 월 1회 녹화)을 붙이세요.',
+      '마무리: “I am not a finished teacher, but I reflect with evidence.”'
+    ],
+    model:`Thank you for the question. My strength is patience and clear modeling with young learners. I break a task into small steps, model it myself, and give students a sentence frame so that they can succeed on the first try. In my teaching practicum, I used a picture-based routine with a third-grade class, and even the quietest student could say "I like apples" by the end of the lesson.
+
+My weakness is that I tend to over-prepare and then speak too much, which takes speaking time away from students. I noticed it in my lesson video: I talked for almost half of the class. So I now write a "student talk goal" in every lesson plan, use pair work with a timer, and record myself once a month to check the balance.
+
+I am not a finished teacher, but I do reflect with evidence and change the next lesson, and that is how I improve. That's all. Thank you.`,
+    modelKo:'강점은 인내심과 명확한 시범(3학년 그림 루틴 사례), 보완점은 과잉 준비로 교사 발화가 많은 점이며, 수업 영상으로 확인한 뒤 ‘학생 발화 목표’를 수업계획에 쓰고 월 1회 녹화로 점검한다고 답합니다.',
+    expr:[['student talk goal','학생 발화 목표'],['a finished teacher','완성된 교사'],['reflect with evidence','근거로 성찰하다']]
+  },
+  {
+    id:'I2', area:'identity',
+    tags:['핵심 가치','교직관'],
+    q:"What is the core value you want to realize as an elementary English teacher? Explain it with a concrete classroom example.",
+    ko:"초등 영어교사로서 실현하고 싶은 핵심 가치와 구체적 교실 사례를 묻습니다. ‘영어가 평가 대상이 아니라 연결의 도구’라는 가치를 세우고, 가족 소개 수업 장면처럼 실제 수업 예시로 뒷받침해야 합니다.",
+    cond:'핵심 가치 1가지 + 구체적 수업 장면',
+    condN:2,
+    k:[['core value','핵심 가치'],['connect','연결'],['safe','안전'],['confiden','자신감'],['example','사례'],['meaning','의미'],['recast','리캐스트'],['fun','즐거움'],['judge','판단']],
+    hints:[
+      '가치는 한 문장으로 또렷하게: “English as a way to connect, not a subject to be judged.”',
+      '수업 장면은 [활동 → 교사의 반응 → 학생의 말] 순서로 구체적으로.',
+      '마무리: “That sentence is the outcome I care about most.”'
+    ],
+    model:`Thank you for the question. My core value is that every child should experience English as a way to connect with others, not as a subject to be judged. A child who is afraid of mistakes does not feel safe, stops speaking, and once speaking stops, learning stops too.
+
+For example, in a lesson on introducing family, I ask students to draw a family photo and introduce one person in a simple sentence. I do not correct every error; I respond to the meaning first, then recast one form naturally. At the end, students ask each other one question, so the language is used for real curiosity.
+
+When a student says, "Teacher, English is fun," I know the value is being realized. That sentence is the outcome I care about most, because confidence will outlast any test score. That's all. Thank you.`,
+    modelKo:'영어를 ‘평가받는 과목’이 아니라 ‘연결의 도구’로 경험하게 하는 것이 핵심 가치입니다. 가족 소개 수업에서 그림을 활용해 한 문장으로 소개하고, 의미에 먼저 반응한 뒤 한 가지 형태만 리캐스트하며, 학생끼리 질문하게 합니다.',
+    expr:[['a subject to be judged','평가받는 과목'],['respond to the meaning first','의미에 먼저 반응하다'],['outlast any test score','어떤 시험 점수보다 오래가다']]
+  },
+  {
+    id:'I3', area:'identity',
+    tags:['실패 경험','성장'],
+    q:"Tell us about a time you failed or struggled in teaching or learning, and what you learned from it. Describe the situation, your response, and the result.",
+    ko:"교수·학습에서의 실패 경험과 그로부터 배운 점을 상황-대응-결과 순으로 묻습니다. 게임 활동이 소란으로 끝난 사례처럼 구체적 상황을 제시하고, 원인을 학생 탓이 아닌 설계의 문제로 돌린 성찰을 보여 주는 것이 좋습니다.",
+    cond:'상황·대응·결과 + 배운 점',
+    condN:3,
+    k:[['fail','실패'],['role','역할'],['design','설계'],['reflect','성찰'],['evidence','근거'],['learn','배움']],
+    hints:[
+      '실패를 인정하는 첫 문장이 오히려 신뢰를 만듭니다.',
+      '“What role did each student have?” 같은 결정적 질문을 인용하면 장면이 살아납니다.',
+      '마무리: “A failed lesson is the most useful data a teacher can get.”'
+    ],
+    model:`Thank you for the question. During my teaching practice, I planned a game for a fifth-grade class and was sure it would work. Within three minutes, the class was louder than the game: students were arguing about points, and two students had stopped participating. I felt embarrassed and, at first, I blamed the students' energy.
+
+After the lesson, my supervising teacher asked me one question: "What role did each student have?" That question changed how I plan. The next week, I gave every student a role, set the volume signal before the activity, and gave points for cooperation. The same game worked, and the quiet students spoke.
+
+What I learned is that engagement is designed, not wished for, and that a failed lesson is the most useful data a teacher can get. That failure taught me to reflect on the situation with evidence instead of blame. Since then, I write "roles" and "signal" in every activity plan. That's all. Thank you.`,
+    modelKo:'5학년 게임 수업이 3분 만에 소란으로 끝난 경험을 말하고, 지도교사의 “각 학생의 역할은 무엇이었나?”라는 질문을 계기로 역할·신호·협력 점수를 설계해 같은 게임을 성공시킨 과정과 배움을 제시합니다.',
+    expr:[['engagement is designed, not wished for','참여는 설계되는 것이지 바라는 것이 아니다'],['the most useful data','가장 유용한 자료'],['supervising teacher','지도교사']]
+  },
+  {
+    id:'I4', area:'identity',
+    tags:['미래 비전','AI 시대'],
+    q:"How do you see the role of an elementary English teacher changing over the next ten years, and how will you prepare for it?",
+    ko:"향후 10년 초등 영어교사의 역할 변화와 대비 방안을 묻습니다. 번역·AI 도구가 보편화될수록 교사의 가치는 정답 공급이 아니라 관계·비판적 사고·학습 방법 지도에 있다는 비전을 제시해야 합니다.",
+    cond:'역할 변화 + 대비 방안',
+    condN:3,
+    k:[['ai','AI'],['translation','번역'],['relationship','관계'],['human','인간적'],['critical','비판적'],['intercultural','문화 간'],['how to learn','학습 방법'],['reflect','성찰'],['confidence','자신감']],
+    hints:[
+      '“도구는 바뀌어도 눈앞의 아이는 바뀌지 않는다”와 같은 한 문장을 남기세요.',
+      '세 축(관계·비판적 사고·학습 방법)으로 나누면 듣기 쉽습니다.',
+      '대비는 연수·협력수업·평가 연구처럼 구체적 행동으로.'
+    ],
+    model:`Thank you for the question. In ten years, translation and AI tools will be everywhere, so the value of an English teacher will not be in supplying correct sentences. It will be in building the confidence and the thinking that make a child want to communicate.
+
+Three things will matter. First, human connection: a child speaks when they feel safe with the person in front of them, and no app replaces that relationship. Second, critical and intercultural thinking: students will need to judge information, understand other perspectives, and express their own ideas with respect. Third, learning how to learn: I will teach students to use AI tools wisely, to check and improve their own output rather than copy it.
+
+To prepare, I will keep studying inquiry-based methods, co-teaching, and assessment, and I will keep reflecting on my own lessons with evidence.
+
+The tools will change; the child in front of me will not. That's all. Thank you.`,
+    modelKo:'AI·번역 도구가 보편화되어도 교사의 가치는 정답 공급이 아니라 관계, 비판적·문화 간 사고, 학습 방법 지도에 있다고 보고, 탐구수업·협력수업·평가 연구와 수업 성찰로 대비하겠다고 답합니다.',
+    expr:[['supplying correct sentences','정답 문장을 공급하는 것'],['learning how to learn','배우는 방법을 배우기'],['no app replaces that relationship','어떤 앱도 그 관계를 대신하지 못한다']]
+  },
+  {
+    id:'I5', area:'identity',
+    tags:['지원 동기','기여'],
+    q:"Why do you want to become an elementary English teacher in Daegu? What will you contribute to students and to the school?",
+    ko:"대구 초등 영어교사 지원 동기와 학생·학교에 기여할 점을 묻습니다. 개인적 경험에서 출발한 진정성 있는 동기, 교실·동료·학교 공동체 세 층위의 기여, 그리고 성장 의지를 담아야 합니다.",
+    cond:'지원 동기 + 기여 방안(학생·동료·학교)',
+    condN:3,
+    k:[['why','동기'],['experience','경험'],['speaking','말하기'],['colleague','동료'],['share','나눔'],['parent','학부모'],['grow','성장'],['contribute','기여'],['daegu','대구']],
+    hints:[
+      '동기는 한 장면(한 선생님의 따뜻한 반응)으로 시작하면 기억에 남습니다.',
+      '기여는 교실 → 동료 → 학교 공동체 순으로 확장하세요.',
+      '마무리: “The teacher I want to be for Daegu’s children.”'
+    ],
+    model:`Thank you for the question. I want to be an elementary English teacher because the early years decide whether a child sees English as a door or a wall. In my own experience, one teacher's warm response to my broken sentence made me keep trying, and that memory is why I chose this path.
+
+In Daegu, I want to contribute in three ways. First, in the classroom, I will build a speaking-friendly environment where mistakes are treated as steps, using pair work, storytelling, and clear routines. Second, as a colleague, I will be a teacher who shares materials, joins co-teaching openly, and learns from experienced teachers. Third, for the school community, I will support students who need extra help and communicate honestly with parents.
+
+I am not yet an expert, but I am consistent, reflective, and willing to grow with my students. That is the teacher I want to be for Daegu's children. That's all. Thank you.`,
+    modelKo:'어린 시절 한 선생님의 따뜻한 반응이 영어를 계속하게 했던 경험을 동기로 제시하고, 교실에서는 말하기 친화적 환경, 동료에게는 자료 공유와 협력수업, 학교에는 학습 지원과 학부모 소통으로 기여하겠다고 답합니다.',
+    expr:[['a door or a wall','문이 될지 벽이 될지'],['speaking-friendly','말하기에 우호적인'],['grow with my students','학생과 함께 성장하다']]
+  }
+];
+
+</script>
+<script>
+/* ============================================================
+   대구 초등 임용 2차 · 영어면접 — application
+   순수 JS, 외부 의존성 없음. 모든 데이터는 이 브라우저에만 저장.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- error sink (검증용, 화면에는 보이지 않음) ---------- */
+  window.__errs = [];
+  window.addEventListener('error', function (e) { window.__errs.push(String((e && e.message) || e)); });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason;
+    window.__errs.push('promise: ' + String((r && r.message) || r));
+  });
+
+  /* ---------- shortcuts ---------- */
+  var view = document.getElementById('view');
+  var topbar = document.getElementById('topbar');
+  var LS = { settings: 'dg.eng.settings.v2', history: 'dg.eng.history.v2', memo: 'dg.eng.memo.' };
+
+  var ICON = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1.03 1.56V21a2 2 0 11-4 0v-.09A1.7 1.7 0 009 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.56-1.03H3a2 2 0 110-4h.09A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.6h.09A1.7 1.7 0 0010.6 3V3a2 2 0 114 0v.09a1.7 1.7 0 001.03 1.56 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 9v.09a1.7 1.7 0 001.56 1.03H21a2 2 0 110 4h-.09A1.7 1.7 0 0019.4 15z"/></svg>',
+    speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0"/><path d="M12 18v3"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+
+  /* ---------- settings ---------- */
+  var DEFAULT_SETTINGS = {
+    candidate: '',
+    rate: 1,
+    voice: '',
+    autoPlay: true,
+    autoAdvance: true,
+    countWarn: true,
+    aiProvider: 'off',
+    aiKey: '',
+    aiModel: ''
+  };
+
+  function loadSettings() {
+    try {
+      var raw = localStorage.getItem(LS.settings);
+      if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
+      return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+    } catch (e) { return Object.assign({}, DEFAULT_SETTINGS); }
+  }
+  function saveSettings(s) {
+    try { localStorage.setItem(LS.settings, JSON.stringify(s)); } catch (e) {}
+  }
+  var SET = loadSettings();
+
+  function loadHistory() {
+    try { var r = localStorage.getItem(LS.history); return r ? JSON.parse(r) : []; } catch (e) { return []; }
+  }
+  function saveHistoryList(list) {
+    try { localStorage.setItem(LS.history, JSON.stringify(list.slice(0, 80))); } catch (e) {}
+  }
+
+  /* ---------- state ---------- */
+  var S = {
+    screen: 'home',
+    presetId: 'real',
+    area: 'all',
+    qid: null,
+    custom: null,
+    memo: '',
+    answer: '',
+    answerStart: 0,
+    answerSec: 0,
+    result: null,
+    ai: null,
+    aiBusy: false,
+    aiError: '',
+    detailId: null,
+    showModel: false,
+    showKo: false,
+    tid: null,
+    warned: false,
+    finished: false
+  };
+
+  function preset() {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === S.presetId) return PRESETS[i];
+    return PRESETS[0];
+  }
+  function currentQ() {
+    if (S.qid === 'custom') return S.custom;
+    for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === S.qid) return QUESTIONS[i];
+    return null;
+  }
+  function pool() {
+    if (S.area === 'all') return QUESTIONS.slice();
+    return QUESTIONS.filter(function (q) { return q.area === S.area; });
+  }
+  function areaName(id) {
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) return AREAS[i].short;
+    return '';
+  }
+
+  /* ---------- utils ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function mmss(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtDate(iso) {
+    try {
+      var d = new Date(iso);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  var toastEl = null;
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function beep(freq, dur) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!S.ac) S.ac = new AC();
+      var ac = S.ac;
+      if (ac.state === 'suspended') ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = freq || 760;
+      g.gain.setValueAtTime(0.0001, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.16, ac.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (dur || 0.25));
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + (dur || 0.25) + 0.02);
+    } catch (e) {}
+  }
+  function vibrate(p) {
+    try { if (navigator.vibrate) navigator.vibrate(p || 30); } catch (e) {}
+  }
+
+  /* ---------- speech synthesis ---------- */
+  var VOICES = [];
+  function loadVoices() {
+    try { VOICES = (window.speechSynthesis && speechSynthesis.getVoices()) || []; } catch (e) { VOICES = []; }
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+  }
+  function pickVoice() {
+    if (!VOICES.length) loadVoices();
+    if (!VOICES.length) return null;
+    if (SET.voice) {
+      for (var i = 0; i < VOICES.length; i++) if (VOICES[i].voiceURI === SET.voice || VOICES[i].name === SET.voice) return VOICES[i];
+    }
+    var prefs = ['Google US English', 'Samantha', 'Microsoft Aria', 'Microsoft Zira', 'Karen', 'Daniel', 'Alex'];
+    for (var p = 0; p < prefs.length; p++) {
+      for (var j = 0; j < VOICES.length; j++) {
+        if (VOICES[j].name && VOICES[j].name.indexOf(prefs[p]) === 0 && /^en/.test(VOICES[j].lang || '')) return VOICES[j];
+      }
+    }
+    for (var k = 0; k < VOICES.length; k++) if (/^en-US/i.test(VOICES[k].lang || '')) return VOICES[k];
+    for (var m = 0; m < VOICES.length; m++) if (/^en/i.test(VOICES[m].lang || '')) return VOICES[m];
+    return null;
+  }
+  function speaking() {
+    try { return !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); } catch (e) { return false; }
+  }
+  function stopSpeak() {
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    document.querySelectorAll('.tts-play .ic').forEach(function (el) { el.innerHTML = ICON.speaker; });
+  }
+  function speak(text, rate) {
+    if (!('speechSynthesis' in window) || !text) { toast('이 브라우저는 음성 읽기를 지원하지 않습니다.'); return; }
+    stopSpeak();
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate || SET.rate || 1;
+      u.pitch = 1;
+      var v = pickVoice();
+      if (v) u.voice = v;
+      u.onend = function () { document.querySelectorAll('.tts-play .ic').forEach(function (el) { el.innerHTML = ICON.speaker; }); };
+      u.onerror = function () {};
+      speechSynthesis.speak(u);
+    } catch (e) { toast('음성 읽기를 시작하지 못했습니다.'); }
+  }
+
+  /* ---------- speech recognition ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var R = { rec: null, active: false, interim: '', restarts: 0, last: 0 };
+
+  function micVisual(on) {
+    var mic = document.getElementById('micBtn');
+    if (mic) mic.classList.toggle('rec', !!on);
+    var st = document.getElementById('micState');
+    if (st) st.textContent = on ? '듣는 중' : '대기';
+  }
+  function setHint(html) {
+    var el = document.getElementById('micHint');
+    if (el) el.innerHTML = html;
+  }
+  function updateInterim(txt) {
+    R.interim = txt || '';
+    var box = document.getElementById('liveBox');
+    var body = document.getElementById('liveText');
+    if (!box) return;
+    if (R.interim) {
+      box.classList.add('show');
+      if (body) body.textContent = R.interim;
+    } else {
+      box.classList.remove('show');
+      if (body) body.textContent = '';
+    }
+  }
+  function appendAnswer(t) {
+    var ta = document.getElementById('answerText');
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!t) return;
+    if (ta) {
+      var cur = ta.value.trim();
+      ta.value = cur ? cur + ' ' + t : t;
+      S.answer = ta.value;
+      ta.scrollTop = ta.scrollHeight;
+      updateWC();
+    } else {
+      S.answer = (S.answer ? S.answer + ' ' : '') + t;
+    }
+  }
+  function updateWC() {
+    var ta = document.getElementById('answerText');
+    var el = document.getElementById('wc');
+    if (!ta || !el) return;
+    var n = (ta.value.match(/[A-Za-z0-9'’]+/g) || []).length;
+    el.textContent = n + ' words';
+  }
+
+  function startRec() {
+    if (R.active) return;
+    if (!SR) {
+      setHint('이 브라우저는 음성인식을 지원하지 않습니다. 아래에 <b>직접 입력</b>해 주세요.');
+      return;
+    }
+    try {
+      var rec = new SR();
+      rec.lang = 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      rec.onresult = function (e) {
+        var interim = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var res = e.results[i];
+          var t = res[0] && res[0].transcript;
+          if (res.isFinal) appendAnswer(t);
+          else interim += t;
+        }
+        updateInterim(interim);
+      };
+      rec.onerror = function (e) {
+        var err = e && e.error;
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          R.active = false; micVisual(false);
+          setHint('마이크 권한이 차단되었습니다. 주소창의 자물쇠에서 마이크를 허용하거나 <b>직접 입력</b>하세요.');
+        } else if (err === 'network') {
+          setHint('음성인식은 <b>인터넷 연결</b>이 필요합니다. 지금은 직접 입력으로 이어가세요.');
+        } else if (err === 'audio-capture') {
+          R.active = false; micVisual(false);
+          setHint('마이크를 찾지 못했습니다. 직접 입력해 주세요.');
+        }
+      };
+      rec.onend = function () {
+        if (!R.active) return;
+        var now = Date.now();
+        if (now - R.last < 500) R.restarts++; else R.restarts = 0;
+        R.last = now;
+        if (R.restarts > 10) {
+          R.active = false; micVisual(false);
+          setHint('음성인식이 반복 종료되었습니다. <b>직접 입력</b>으로 이어가세요.');
+          return;
+        }
+        setTimeout(function () {
+          if (!R.active) return;
+          try { rec.start(); } catch (e) {}
+        }, 220);
+      };
+      rec.start();
+      R.rec = rec; R.active = true; R.restarts = 0; R.last = Date.now();
+      micVisual(true);
+      setHint('영어로 말하면 <b>자동으로 기록</b>됩니다. 탭하면 일시정지합니다.');
+    } catch (err) {
+      setHint('음성인식을 시작하지 못했습니다. <b>직접 입력</b>해 주세요.');
+    }
+  }
+  function stopRec() {
+    R.active = false;
+    try { if (R.rec) R.rec.stop(); } catch (e) {}
+    R.rec = null;
+    micVisual(false);
+    updateInterim('');
+    setHint('일시정지되었습니다. 다시 탭하면 이어서 인식합니다.');
+  }
+
+  /* ---------- timer ---------- */
+  function stopTimer() {
+    if (S.tid) { clearInterval(S.tid); S.tid = null; }
+  }
+  function runTimer(opts) {
+    stopTimer();
+    var start = Date.now();
+    var total = opts.total || 0;
+    var tick = function () {
+      var el = (Date.now() - start) / 1000;
+      var remain = total ? Math.max(0, total - el) : null;
+      opts.onTick && opts.onTick(el, remain);
+      if (total && remain <= 0) { stopTimer(); opts.onEnd && opts.onEnd(); }
+    };
+    tick();
+    S.tid = setInterval(tick, 200);
+  }
+
+  /* ============================================================
+     평가 엔진 (기본 내장 루브릭 — API 키 없이 동작)
+     ============================================================ */
+  var STOP = {};
+  ('a an the and or but so to of in on at by for with from as is are was were be been being do does did ' +
+    'have has had i you he she it we they me him her us them my your his its our their this that these those ' +
+    'there here not no yes can could will would shall should may might must about into over under than then ' +
+    'just very also too more most much many some any all each every other such own same what which who whom ' +
+    'whose when where why how because while during before after up down out off again once only both few ' +
+    'if than that’s it’s i’m you’re we’re they’re don’t doesn’t didn’t can’t won’t').split(/\s+/).forEach(function (w) { STOP[w] = 1; });
+
+  var MARK = {
+    first: /\b(first(ly)?|to begin with|first of all)\b/,
+    second: /\b(second(ly)?|next|after that|then)\b/,
+    third: /\b(third(ly)?|finally|last(ly)?|last of all)\b/,
+    example: /\b(for example|for instance|such as|to illustrate|e\.g\.)/,
+    concl: /\b(in conclusion|to sum up|to conclude|in short|to wrap up|that'?s all|that is all|thank you)\b/,
+    hedge: /\b(i think|i believe|in my opinion|as a teacher)\b/
+  };
+
+  function normTxt(s) {
+    return ' ' + String(s || '').toLowerCase()
+      .replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  }
+  function hitKey(nText, key) {
+    var k = String(key || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!k) return false;
+    var safe = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('\\b' + safe + '[a-z]{0,5}\\b');
+    return re.test(nText);
+  }
+
+  var KEY_LABEL = {
+    confiden: 'confidence', cooperat: 'cooperation', retriev: 'retrieval', observ: 'observation',
+    personaliz: 'personalization', diagnos: 'diagnosis', phonic: 'phonics', consisten: 'consistent',
+    acknowledg: 'acknowledgment', communica: 'communication', reflect: 'reflection', predict: 'prediction'
+  };
+
+  function evaluate(q, text, seconds, p) {
+    var t = String(text || '').trim();
+    var ws = (t.match(/[A-Za-z0-9'’]+/g) || []);
+    var wc = ws.length;
+    var mins = Math.max(seconds, 1) / 60;
+    var wpm = wc / mins;
+    var nText = normTxt(t);
+    var targetSec = (p && p.answer) ? p.answer : 0;
+    var effectiveSec = targetSec ? Math.min(targetSec, 180) : 0;
+    var targetWords = effectiveSec ? Math.round((effectiveSec / 60) * 130) : 190;
+
+    /* 키워드 */
+    var keys = (q && q.k) || [];
+    var hits = keys.map(function (kv) {
+      return { w: KEY_LABEL[kv[0]] || kv[0], stem: kv[0], ko: kv[1], hit: hitKey(nText, kv[0]) };
+    });
+    var hitN = hits.filter(function (x) { return x.hit; }).length;
+    var coverage = keys.length ? hitN / keys.length : null;
+
+    /* 구조 표지어 */
+    var has = {
+      first: MARK.first.test(nText), second: MARK.second.test(nText), third: MARK.third.test(nText),
+      example: MARK.example.test(nText), concl: MARK.concl.test(nText), hedge: MARK.hedge.test(nText)
+    };
+    var enumCount = (has.first ? 1 : 0) + (has.second ? 1 : 0) + (has.third ? 1 : 0);
+    var condN = (q && q.condN) ? q.condN : 3;
+    var condRatio = clamp(enumCount / condN, 0, 1);
+    if (condN === 2 && enumCount >= 2) condRatio = 1;
+
+    /* 문장·어휘 */
+    var sents = t.split(/[.!?]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 2; });
+    var sCount = sents.length;
+    var avgLen = sCount ? wc / sCount : wc;
+    var lower = ws.map(function (w) { return w.toLowerCase(); });
+    var content = lower.filter(function (w) { return !STOP[w] && w.length > 2; });
+    var uniq = {};
+    content.forEach(function (w) { uniq[w] = (uniq[w] || 0) + 1; });
+    var top = { w: '', n: 0 };
+    Object.keys(uniq).forEach(function (k) { if (uniq[k] > top.n) top = { w: k, n: uniq[k] }; });
+    var ttr = content.length >= 40 ? (Object.keys(uniq).length / content.length) : null;
+
+    var fillers = (nText.match(/\b(um+|uh+|erm+|you know|kind of|sort of)\b/g) || []).length;
+
+    /* --- 점수 --- */
+    var lengthRatio = clamp(wc / Math.max(50, targetWords), 0, 1);
+    var covTerm = coverage != null ? coverage : lengthRatio;
+    var contentScore = 35 * (0.60 * covTerm + 0.25 * condRatio + 0.15 * lengthRatio);
+
+    var st = 0;
+    st += enumCount >= 3 ? 8 : enumCount === 2 ? 6 : enumCount === 1 ? 4 : 1;
+    var opensWell = wc > 20 && !/^(yes|yeah|okay|ok|um|uh|hmm|so)\b/.test(t.toLowerCase());
+    st += opensWell ? 5 : 2;
+    st += has.example ? 4 : 1;
+    st += has.concl ? 4 : 1;
+    st += sCount >= 5 ? 4 : sCount >= 3 ? 3 : 1;
+    var structureScore = st;
+
+    var lg = 20;
+    lg -= Math.min(6, fillers);
+    if (top.n >= 5) lg -= Math.min(4, top.n - 4);
+    if (ttr != null && ttr < 0.38) lg -= 2;
+    if (wc < 40) lg -= 5;
+    if (avgLen > 30) lg -= 1;
+    var languageScore = clamp(lg, 0, 20);
+
+    var dv = 0;
+    if (wc === 0) { dv = 0; }
+    else if (wpm >= 105 && wpm <= 155) dv = 10;
+    else if ((wpm >= 85 && wpm < 105) || (wpm > 155 && wpm <= 175)) dv = 7;
+    else if ((wpm >= 60 && wpm < 85) || (wpm > 175 && wpm <= 200)) dv = 4;
+    else dv = 2;
+    if (targetSec > 0) {
+      var r = seconds / targetSec;
+      dv += (r >= 0.5 && wc >= 140) ? 10 : r >= 0.35 ? 7 : r >= 0.2 ? 4 : 1;
+    } else {
+      dv += wc >= 110 ? 10 : wc >= 70 ? 8 : wc >= 40 ? 5 : wc > 0 ? 2 : 0;
+    }
+    var deliveryScore = clamp(dv, 0, 20);
+
+    var total = Math.round(clamp(contentScore + structureScore + languageScore + deliveryScore, 0, 100));
+    if (wc === 0) total = 0;
+
+    var grade, gdesc;
+    if (total >= 90) { grade = 'A+'; gdesc = '실전 상위권 — 이대로 유지하면 됩니다'; }
+    else if (total >= 80) { grade = 'A'; gdesc = '좋은 답변 — 디테일을 다듬으면 최상위권'; }
+    else if (total >= 70) { grade = 'B+'; gdesc = '기본기는 충분 — 구조와 근거를 보강하세요'; }
+    else if (total >= 60) { grade = 'B'; gdesc = '방향은 맞지만 요구 조건 충족이 아쉽습니다'; }
+    else if (total >= 45) { grade = 'C'; gdesc = '틀을 다시 잡고 반복 연습이 필요합니다'; }
+    else { grade = 'D'; gdesc = '답변 분량과 구조부터 채워 보세요'; }
+
+    /* --- 강점 --- */
+    var strengths = [], fixes = [];
+    if (coverage != null && coverage >= 0.7) strengths.push('핵심 개념을 ' + hitN + '/' + keys.length + '개 담았습니다. 문항의 의도에서 벗어나지 않았습니다.');
+    if (enumCount >= condN) strengths.push((condN >= 3 ? '세' : '두') + ' 가지 구조가 표지어로 분명히 드러납니다. 면접관이 답변을 따라가기 쉽습니다.');
+    if (has.example) strengths.push('“For example” 뒤에 구체적 장면을 붙여 추상적 주장에 머물지 않았습니다.');
+    if (has.concl) strengths.push('종료 신호(“That’s all. Thank you.”)를 갖춰 면접 예절을 지켰습니다.');
+    if (wpm >= 100 && wpm <= 160) strengths.push('분당 ' + Math.round(wpm) + '단어로 듣기 편한 속도입니다.');
+    if (sCount >= 4 && avgLen <= 24) strengths.push('문장이 길지 않아 구어로 전달하기에 적절합니다.');
+    if (!strengths.length && wc > 0) strengths.push('답변을 끝까지 완성했습니다. 이제 구조와 근거를 붙이면 점수가 크게 오릅니다.');
+
+    /* --- 개선 --- */
+    if (wc === 0) {
+      fixes.push('답변이 비어 있습니다. 마이크로 말하거나 직접 입력한 뒤 평가해 주세요.');
+    } else {
+      var miss = hits.filter(function (h) { return !h.hit; }).slice(0, 3)
+        .map(function (h) { return '‘' + h.ko + '(’' + h.w + '‘)'; });
+      if (coverage != null && coverage < 0.75 && miss.length) {
+        fixes.push('빠진 핵심 개념: ' + miss.join(', ') + '. 다음 답변에서는 이 표현을 한 번씩 소리 내어 넣어 보세요.');
+      }
+      if (enumCount < condN) {
+        fixes.push('문항은 ' + condN + '가지를 요구했는데 구분된 개수는 ' + enumCount + '개입니다. “First / Second / Finally”로 개수를 분명히 표시하세요.');
+      }
+      if (!has.example) fixes.push('주장 뒤에 “For example, in my class…”로 시작하는 교실 장면을 하나 넣으면 설득력이 확 올라갑니다.');
+      if (!has.concl) fixes.push('마지막에 “That’s all. Thank you.”를 또박또박 붙이세요. 대구 2차는 종료 인사까지가 답변입니다.');
+      if (targetSec > 0 && seconds < targetSec * 0.35) {
+        fixes.push('목표 ' + mmss(targetSec) + ' 중 ' + mmss(seconds) + '만 말했습니다. 근거·예시·기대 효과를 붙여 ' + mmss(targetSec * 0.6) + ' 이상을 채우세요.');
+      }
+      if (targetSec === 0 && wc < 100) fixes.push('단어 수가 ' + wc + '개입니다. 2분 답변이면 200단어 이상이 적당합니다.');
+      if (wpm > 170) fixes.push('분당 ' + Math.round(wpm) + '단어는 빠릅니다. 문장 사이에 반 박자 쉼을 넣어 130~150단어로 낮추세요.');
+      if (wpm > 0 && wpm < 90) fixes.push('분당 ' + Math.round(wpm) + '단어로 느립니다. 외운 문장을 끊지 말고 한 호흡에 이어 말하는 연습을 하세요.');
+      if (fillers >= 4) fixes.push('“um / you know” 같은 추임새가 ' + fillers + '회 나옵니다. 침묵 1초가 추임새보다 훨씬 좋게 들립니다.');
+      if (top.n >= 5 && top.w) fixes.push('‘' + top.w + '’를 ' + top.n + '회 반복했습니다. 같은 뜻을 다른 표현으로 바꿔 보세요.');
+      if (sCount < 3) fixes.push('문장이 ' + sCount + '개뿐입니다. 한 문장에 내용을 몰아넣지 말고 근거 단위로 끊어 말하세요.');
+      if (!fixes.length) fixes.push('시간·분량·구조가 모두 안정적입니다. 이제 발음과 억양에 힘을 주고, 문항별 맞춤 표현을 다듬으세요.');
+    }
+
+    return {
+      total: total, grade: grade, gdesc: gdesc,
+      parts: {
+        content: Math.round(contentScore), structure: Math.round(structureScore),
+        language: Math.round(languageScore), delivery: Math.round(deliveryScore)
+      },
+      words: wc, seconds: Math.round(seconds), wpm: Math.round(wpm), targetWords: targetWords,
+      sentences: sCount, avgSentence: Math.round(avgLen * 10) / 10,
+      coverage: coverage, hits: hits, enumCount: enumCount, condN: condN,
+      markers: has, fillers: fillers, topRepeat: top, ttr: ttr,
+      strengths: strengths, fixes: fixes
+    };
+  }
+
+  /* ============================================================
+     렌더링
+     ============================================================ */
+  var STEP_LABEL = ['질의', '구상', '답변', '평가'];
+
+  function stepsBar(n) {
+    var html = '<div class="steps" aria-hidden="true">';
+    for (var i = 1; i <= 4; i++) {
+      var cls = i === n ? 'on' : i < n ? 'done' : '';
+      html += '<div class="st ' + cls + '"><i></i>' + STEP_LABEL[i - 1] + '</div>';
+    }
+    return html + '</div>';
+  }
+
+  function subtitleFor(screen) {
+    if (screen === 'home') return '공고 제2025-612호 · 3일차 영어면접';
+    if (screen === 'history') return '연습 기록';
+    if (screen === 'settings') return '설정';
+    if (screen === 'bank') return '문제 은행 ' + QUESTIONS.length + '문항';
+    if (screen === 'detail') return '기록 상세';
+    if (screen === 'q') return '1단계 · 면접관 질의';
+    if (screen === 'prep') return '2단계 · 구상';
+    if (screen === 'answer') return '3단계 · 영어 답변';
+    if (screen === 'result') return '4단계 · 평가와 조언';
+    return '';
+  }
+
+  function renderTop() {
+    var back = S.screen !== 'home';
+    topbar.innerHTML =
+      '<div class="topbar-in">' +
+        (back ? '<button class="icon-btn" data-act="back" aria-label="뒤로 가기">' + ICON.back + '</button>' : '') +
+        '<div class="brand">' +
+          '<div class="brand-mark">D</div>' +
+          '<div class="brand-txt"><b>대구 초등임용 영어면접</b><span>' + esc(subtitleFor(S.screen)) + '</span></div>' +
+        '</div>' +
+        '<div class="topbar-sp"></div>' +
+        '<button class="icon-btn" data-act="go" data-screen="history" aria-label="연습 기록">' + ICON.clock + '</button>' +
+        '<button class="icon-btn" data-act="go" data-screen="settings" aria-label="설정">' + ICON.gear + '</button>' +
+      '</div>';
+  }
+
+  function render() {
+    stopTimer();
+    renderTop();
+    var fn = {
+      home: renderHome, q: renderQ, prep: renderPrep, answer: renderAnswer, result: renderResult,
+      history: renderHistory, settings: renderSettings, bank: renderBank, detail: renderDetail
+    }[S.screen] || renderHome;
+    view.innerHTML = fn();
+    if (S.screen === 'home') afterHome();
+    if (S.screen === 'q') afterQ();
+    if (S.screen === 'prep') afterPrep();
+    if (S.screen === 'answer') afterAnswer();
+    if (S.screen === 'result') afterResult();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- home ---------------- */
+  function avgScore() {
+    var his = loadHistory();
+    if (!his.length) return null;
+    var sum = 0;
+    his.forEach(function (h) { sum += h.score || 0; });
+    return Math.round(sum / his.length);
+  }
+
+  function renderHome() {
+    var his = loadHistory();
+    var last = his[0];
+    var avg = avgScore();
+    var p = preset();
+    var list = pool();
+    var pick = list[Math.floor(Math.random() * list.length)] || QUESTIONS[0];
+
+    var modes = PRESETS.map(function (m) {
+      var big = m.prep ? mmss(m.prep) : '∞';
+      var small = m.prep ? '구상' : '자유';
+      return '<button class="mode ' + (m.id === S.presetId ? 'on' : '') + '" data-act="preset" data-id="' + m.id + '">' +
+        '<div class="m-top"><b>' + m.name + '</b><span class="m-ico">' + m.icon + '</span></div>' +
+        '<div class="m-time ' + (m.prep ? '' : 'm-free') + '">' + big + '<small>' + small + '</small></div>' +
+        '<div class="m-desc">' + (m.answer ? '답변 ' + mmss(m.answer) : '시간 제한 없음') + '</div>' +
+        '</button>';
+    }).join('');
+
+    var areaChips = AREAS.map(function (a) {
+      var n = a.id === 'all' ? QUESTIONS.length : QUESTIONS.filter(function (q) { return q.area === a.id; }).length;
+      return '<button class="chip ' + (S.area === a.id ? 'on' : '') + '" data-act="area" data-id="' + a.id + '">' + a.name + ' ' + n + '</button>';
+    }).join('');
+
+    var rows = list.slice(0, 8).map(function (q, i) {
+      return '<button class="qitem" data-act="open" data-id="' + q.id + '">' +
+        '<span class="qn">' + (i + 1) + '</span>' +
+        '<span style="min-width:0;flex:1"><span class="qt">' + esc(q.q) + '</span>' +
+        '<span class="qa">' + areaName(q.area) + ' · ' + q.tags.join(' · ') + '</span></span>' +
+        '<span class="qm">' + ICON.arrow + '</span></button>';
+    }).join('');
+
+    return '' +
+      '<div class="hero">' +
+        '<div class="eyebrow"><span class="dot"></span>대구광역시교육청 자체 출제 · 3일차</div>' +
+        '<h1>영어면접, <em>실전처럼</em><br>연습하는 곳</h1>' +
+        '<p>면접관이 영어로 질문하고, 구상−답변 시간을 재고, 답변을 채점해 모범 답변까지 보여 줍니다. 21개 문항 · 4개 영역.</p>' +
+        '<div class="stat-strip">' +
+          '<div class="stat"><b class="mono">' + his.length + '</b><span>연습 횟수</span></div>' +
+          '<div class="stat"><b class="mono">' + (avg == null ? '–' : avg) + '</b><span>평균 점수</span></div>' +
+          '<div class="stat"><b class="mono">' + (last ? Math.round(last.score) : '–') + '</b><span>최근 점수</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="section-h"><h2>연습 모드</h2><span>대구 2차는 구상 10분 · 평가 10분(실연+면접)</span></div>' +
+      '<div class="modes">' + modes + '</div>' +
+
+      '<div class="start-card">' +
+        '<div class="sc-q">' + (S.area === 'all' ? '오늘의 추천 문항' : areaName(S.area) + ' 문항') + '</div>' +
+        '<h3>' + esc(pick.q.length > 150 ? pick.q.slice(0, 150) + '…' : pick.q) + '</h3>' +
+        '<div class="sc-meta"><span>' + p.name + '</span><span>' + areaName(pick.area) + '</span><span>' + pick.cond + '</span></div>' +
+        '<button class="btn" data-act="start" data-id="' + pick.id + '">이 문항으로 시작 ' + ICON.arrow + '</button>' +
+      '</div>' +
+
+      '<div class="section-h"><h2>영역별 문제</h2><span>' + list.length + '문항</span><span style="flex:1"></span><button class="link" data-act="go" data-screen="bank">문제 은행 전체 ' + ICON.arrow + '</button></div>' +
+      '<div class="chips scroll">' + areaChips + '</div>' +
+      '<div class="qlist mt-s">' + rows + '</div>' +
+      (list.length > 8 ? '<button class="btn btn-ghost mt-s" data-act="go" data-screen="bank">' + list.length + '문항 전체 보기</button>' : '') +
+
+      '<div class="card pad mt-l">' +
+        '<div class="row"><span class="badge b">면접 예절</span><span class="sp"></span>' +
+        '<button class="link" data-act="go" data-screen="settings">응시번호 설정 ' + ICON.arrow + '</button></div>' +
+        '<p class="sub" style="margin-top:9px">평가실 입실 시 <b>성명·수험번호는 말하지 않고 관리번호만</b> 말합니다. 답변을 마치면 반드시 종료 인사를 합니다.</p>' +
+        '<div class="notice" style="margin-top:10px;display:block">' +
+          '<div style="font-family:var(--serif);font-size:13.5px;line-height:1.6;color:#16223B">' +
+          '“Good morning. I am candidate number <b>' + esc(SET.candidate || '15') + '</b>.”<br>' +
+          '“That’s all. Thank you.”</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<button class="btn btn-ghost mt" data-act="custom">✍️ 직접 입력한 질문으로 연습</button>' +
+
+      '<p class="footer-note">대구광역시교육청 공고 제2025-612호(3일차 영어수업실연 5점 + 영어면접 5점)와<br>기출 유형을 바탕으로 만든 연습용 앱입니다. 실제 출제 문항과 다를 수 있습니다.<br>모든 기록은 이 기기 브라우저에만 저장됩니다.</p>';
+  }
+
+  function afterHome() { /* no-op */ }
+
+  function afterQ() {
+    if (!SET.autoPlay) return;
+    var q = currentQ();
+    if (q && q.q) setTimeout(function () { if (S.screen === 'q') speak(q.q, SET.rate); }, 260);
+  }
+
+  /* ---------------- step 1: question ---------------- */
+  function renderQ() {
+    var q = currentQ();
+    if (!q) { S.screen = 'home'; return renderHome(); }
+    var p = preset();
+    var ko = S.showKo;
+    return stepsBar(1) +
+      '<div class="qcard mt">' +
+        '<div class="q-top"><span class="q-num">' + (q.id === 'custom' ? 'MY Q' : q.id) + '</span>' +
+        '<span class="badge v">' + areaName(q.area) + '</span>' +
+        (q.tags || []).map(function (t) { return '<span class="chip tag">' + esc(t) + '</span>'; }).join('') +
+        '</div>' +
+        '<p class="q-en">' + esc(q.q) + '</p>' +
+        '<div class="q-ko ' + (ko ? 'show' : '') + '">' + esc(q.ko) + '</div>' +
+        '<div class="q-cond"><span>📌</span><span><b>평가 조건</b> · ' + esc(q.cond) + '</span></div>' +
+      '</div>' +
+
+      '<div class="tts-bar">' +
+        '<button class="tts-play" data-act="tts" data-what="q"><span class="ic">' + ICON.speaker + '</span>면접관 질문 듣기</button>' +
+        '<div class="speeds">' +
+          [0.85, 1, 1.1].map(function (r) {
+            return '<button class="' + (Math.abs(SET.rate - r) < 0.01 ? 'on' : '') + '" data-act="rate" data-v="' + r + '">' + r.toFixed(2).replace(/0$/, '') + 'x</button>';
+          }).join('') +
+        '</div>' +
+        '<button class="btn btn-xs btn-ghost" data-act="toggleKo">' + (ko ? '핵심 요지 닫기' : '한국어 핵심 요지') + '</button>' +
+      '</div>' +
+
+      '<div class="notice mt">' +
+        '<span>🎙</span><span><b>실전 진행</b> · 질문을 들은 뒤 ' + (p.prep ? '구상 ' + mmss(p.prep) : '구상') + ' 후 ' + (p.answer ? '답변 ' + mmss(p.answer) : '답변') + '이 주어집니다. 답변은 영어로 말하면 자동 기록되고, 직접 타이핑해 고칠 수 있습니다.</span>' +
+      '</div>' +
+
+      '<div class="mt-l">' +
+        (p.prep
+          ? '<button class="btn btn-primary" data-act="toPrep">구상 시작 · ' + mmss(p.prep) + '</button>'
+          : '<button class="btn btn-primary" data-act="toAnswer">바로 답변 시작</button>') +
+        '<div class="btn-row mt-s">' +
+          '<button class="btn btn-ghost" data-act="go" data-screen="home">다른 문항</button>' +
+          '<button class="btn btn-ghost" data-act="tts" data-what="model">모범 답변 미리 듣기</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- step 2: prep ---------------- */
+  function renderPrep() {
+    var q = currentQ(); if (!q) { S.screen = 'home'; return renderHome(); }
+    var p = preset();
+    var memo = '';
+    try { memo = localStorage.getItem(LS.memo + q.id) || ''; } catch (e) {}
+    if (S.memo) memo = S.memo;
+    return stepsBar(2) +
+      '<div class="timer-wrap">' +
+        '<div class="timer-label">🧠 구상 시간' + (p.prep ? '' : ' · 자유') + '</div>' +
+        '<div class="timer mono" id="tTime">' + (p.prep ? mmss(p.prep) : '00:00') + '</div>' +
+        '<div class="timer-sub" id="tSub">' + (p.prep ? '키워드만 적고 구조를 정하세요' : '충분히 생각한 뒤 답변을 시작하세요') + '</div>' +
+        '<div class="progress"><i id="tBar"></i></div>' +
+        '<div class="timer-foot"><span id="tFootL">' + (p.prep ? '남은 시간' : '경과') + '</span><span id="tFootR">' + (p.prep ? mmss(p.prep) : '제한 없음') + '</span></div>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<div class="memo-lab" style="margin:0 0 7px"><b class="h3">구상 메모</b><span class="tiny">답변 화면에는 보이지 않습니다</span></div>' +
+        '<textarea class="memo" id="memoBox" placeholder="First · Second · Finally / 예시로 쓸 교실 장면 / 마지막 문장">' + esc(memo) + '</textarea>' +
+        '<p class="tiny" style="margin-top:7px">예: ① mistake-friendly rule ② sentence-frame pair work ③ recast → “English is fun”</p>' +
+      '</div>' +
+
+      '<div class="mt">' +
+        '<button class="btn btn-primary" data-act="toAnswer">답변 시작' + (p.answer ? ' · ' + mmss(p.answer) : '') + '</button>' +
+        '<button class="btn btn-ghost mt-s" data-act="toAnswer">구상 건너뛰기</button>' +
+      '</div>' +
+      '<p class="footer-note">구상 시간이 끝나면 자동으로 답변 화면으로 넘어갑니다.</p>';
+  }
+
+  function afterPrep() {
+    var p = preset();
+    var ta = document.getElementById('memoBox');
+    if (ta) {
+      ta.addEventListener('input', function () {
+        S.memo = ta.value;
+        try { localStorage.setItem(LS.memo + (S.qid || ''), ta.value); } catch (e) {}
+      });
+    }
+    S.warned = false;
+    runTimer({
+      total: p.prep || 0,
+      onTick: function (el, remain) {
+        var t = document.getElementById('tTime');
+        var b = document.getElementById('tBar');
+        var sub = document.getElementById('tSub');
+        var footR = document.getElementById('tFootR');
+        if (!t) return;
+        if (p.prep) {
+          t.textContent = mmss(remain);
+          if (b) b.style.width = clamp((el / p.prep) * 100, 0, 100) + '%';
+          if (footR) footR.textContent = mmss(remain);
+          if (!S.warned && remain <= 30) {
+            S.warned = true;
+            if (SET.countWarn) { beep(680, 0.18); vibrate(20); toast('구상 시간 30초 남았습니다'); }
+          }
+          if (remain <= 10 && t) t.classList.add('danger');
+        } else {
+          t.textContent = mmss(el);
+        }
+      },
+      onEnd: function () {
+        beep(880, 0.45); vibrate([40, 60, 40]);
+        toast('구상 시간 종료');
+        setTimeout(function () {
+          if (S.screen === 'prep') { if (SET.autoAdvance) go('answer'); }
+        }, 700);
+      }
+    });
+  }
+
+  /* ---------------- step 3: answer ---------------- */
+  function renderAnswer() {
+    var q = currentQ(); if (!q) { S.screen = 'home'; return renderHome(); }
+    var p = preset();
+    return stepsBar(3) +
+      '<div class="timer-wrap" style="padding-top:16px">' +
+        '<div class="timer-label">🎙 영어 답변' + (p.answer ? ' · 목표 ' + mmss(p.answer) : ' · 자유') + '</div>' +
+        '<div class="timer mono" id="tTime">' + (p.answer ? mmss(p.answer) : '00:00') + '</div>' +
+        '<div class="timer-sub" id="tSub">' + (p.answer ? '시간이 끝나면 자동으로 평가로 넘어갑니다' : '말이 끝나면 아래 버튼으로 마무리하세요') + '</div>' +
+        '<div class="progress"><i id="tBar"></i></div>' +
+        '<div class="timer-foot"><span id="tFootL">' + (p.answer ? '남은 시간' : '경과') + '</span><span id="tFootR">' + (p.answer ? mmss(p.answer) : '제한 없음') + '</span></div>' +
+      '</div>' +
+
+      '<div class="rec-zone">' +
+        '<button class="mic" id="micBtn" data-act="mic" aria-label="음성 인식 시작 또는 정지">' + ICON.mic + '</button>' +
+        '<div class="mic-hint" id="micHint">탭하여 <b>영어로 말하기</b>를 시작하세요</div>' +
+        '<div class="tiny" id="micState" style="margin-top:4px;font-weight:700;color:var(--muted-2)">대기</div>' +
+      '</div>' +
+
+      '<div class="live" id="liveBox"><div class="lv-lab">LIVE</div><div id="liveText"></div></div>' +
+
+      '<div class="answer-box">' +
+        '<div class="answer-head"><b class="h3">내 답변</b>' +
+          '<span class="row" style="gap:8px"><button class="btn btn-xs btn-ghost" data-act="appendClosing">종료 인사 넣기</button>' +
+          '<span class="wc" id="wc">0 words</span></span></div>' +
+        '<textarea id="answerText" placeholder="음성인식이 되지 않으면 여기에 영어로 직접 입력하세요.&#10;예: Thank you for the question. I will use three strategies..."></textarea>' +
+      '</div>' +
+
+      '<div class="notice warn"><span>⏱</span><span>시간이 끝난 뒤 말을 이어가면 감점됩니다. 핵심만 남기고 <b>“That’s all. Thank you.”</b>로 끝내세요.</span></div>' +
+
+      '<div class="mt">' +
+        '<button class="btn btn-dark" data-act="finish">답변 종료하고 평가 받기</button>' +
+        '<button class="btn btn-ghost mt-s" data-act="go" data-screen="q">질문 다시 보기</button>' +
+      '</div>';
+  }
+
+  function afterAnswer() {
+    var p = preset();
+    S.answerStart = Date.now();
+    S.finished = false;
+    S.warned = false;
+    var ta = document.getElementById('answerText');
+    if (ta) {
+      ta.value = S.answer || '';
+      updateWC();
+      ta.addEventListener('input', function () { S.answer = ta.value; updateWC(); });
+    }
+    var q = currentQ();
+    if (!q) return;
+    runTimer({
+      total: p.answer || 0,
+      onTick: function (el, remain) {
+        var t = document.getElementById('tTime');
+        var b = document.getElementById('tBar');
+        var footR = document.getElementById('tFootR');
+        if (!t) return;
+        if (p.answer) {
+          t.textContent = mmss(remain);
+          if (b) b.style.width = clamp((el / p.answer) * 100, 0, 100) + '%';
+          if (footR) footR.textContent = mmss(remain);
+          if (remain <= 30) { t.classList.add('warn'); if (b) b.classList.add('warn'); }
+          if (!S.warned && remain <= 30 && SET.countWarn) {
+            S.warned = true; beep(680, 0.18); vibrate(20); toast('30초 남았습니다 — 마무리를 준비하세요');
+          }
+          if (remain <= 10) { t.classList.remove('warn'); t.classList.add('danger'); if (b) { b.classList.remove('warn'); b.classList.add('danger'); } }
+        } else {
+          t.textContent = mmss(el);
+          if (remain == null) { /* free */ }
+        }
+      },
+      onEnd: function () {
+        beep(880, 0.5); vibrate([50, 70, 50]);
+        toast('답변 시간 종료');
+        if (SET.autoAdvance) finishAnswer(true);
+      }
+    });
+  }
+
+  function finishAnswer(auto) {
+    if (S.finished) return;
+    S.finished = true;
+    var ta = document.getElementById('answerText');
+    if (ta) S.answer = ta.value;
+    var sec = Math.max(1, (Date.now() - (S.answerStart || Date.now())) / 1000);
+    var p = preset();
+    if (p.answer) sec = Math.min(sec, p.answer + 0.5);
+    S.answerSec = sec;
+    stopRec();
+    stopSpeak();
+    var q = currentQ();
+    S.result = evaluate(q, S.answer, sec, p);
+
+    /* 기록 저장 */
+    try {
+      var his = loadHistory();
+      his.unshift({
+        id: 'h' + Date.now(),
+        qid: S.qid,
+        qtext: q ? q.q : '',
+        area: q ? q.area : '',
+        cond: q ? q.cond : '',
+        condN: q ? q.condN : 3,
+        keys: q ? q.k : [],
+        preset: S.presetId,
+        date: new Date().toISOString(),
+        seconds: Math.round(sec),
+        words: S.result.words,
+        score: S.result.total,
+        text: S.answer
+      });
+      saveHistoryList(his);
+    } catch (e) {}
+
+    S.ai = null; S.aiError = '';
+    go('result');
+  }
+
+  /* ---------------- step 4: result ---------------- */
+  function ringSVG(pct) {
+    var r = 42, c = 2 * Math.PI * r;
+    var off = c * (1 - pct / 100);
+    return '<div class="ring"><svg viewBox="0 0 96 96">' +
+      '<circle class="track" cx="48" cy="48" r="' + r + '" fill="none" stroke-width="7"/>' +
+      '<circle class="val" cx="48" cy="48" r="' + r + '" fill="none" stroke-width="7" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + c.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/>' +
+      '</svg><div class="in"><div><b>' + pct + '</b><span> / 100</span></div></div></div>';
+  }
+
+  function rubricRow(label, val, max, cls) {
+    var pct = Math.round((val / max) * 100);
+    return '<div class="rub-row"><div class="rub-top"><b>' + label + '</b><span>' + val + ' / ' + max + '</span></div>' +
+      '<div class="rub-bar"><i class="' + cls + '" data-w="' + pct + '"></i></div></div>';
+  }
+
+  function renderResult() {
+    var q = currentQ(), r = S.result;
+    if (!r || !q) { S.screen = 'home'; return renderHome(); }
+    var p = preset();
+
+    var kw = (r.hits || []).map(function (h) {
+      return '<span class="kw ' + (h.hit ? 'hit' : 'miss') + '" title="' + esc(h.ko) + '">' + esc(h.w) + '</span>';
+    }).join('') || '<span class="tiny">이 문항은 키워드 채점을 하지 않습니다.</span>';
+
+    var strengths = r.strengths.map(function (s) {
+      return '<div class="adv good"><span class="n">✓</span><span>' + esc(s) + '</span></div>';
+    }).join('');
+    var fixes = r.fixes.map(function (s, i) {
+      return '<div class="adv warn"><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></div>';
+    }).join('');
+
+    var modelBlock = S.showModel ? (
+      '<div class="card pad mt">' +
+        '<div class="row"><b class="h3">고득점 모범 답변</b><span class="sp"></span>' +
+        '<button class="btn btn-xs btn-soft" data-act="tts" data-what="model">' + ICON.speaker + ' 듣기</button></div>' +
+        '<p class="sub">' + esc(q.modelKo) + '</p>' +
+        '<div class="model-en mt-s" id="modelBox">' + highlight(q.model, q.expr) + '</div>' +
+        '<div class="exp">' + (q.expr || []).map(function (e) {
+          return '<div class="exp-row"><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="divider"></div>' +
+        '<div class="kv"><span>내 답변</span><b>' + r.words + ' words · ' + mmss(r.seconds) + '</b></div>' +
+        '<div class="kv"><span>모범 답변</span><b>' + (q.model.match(/[A-Za-z0-9'’]+/g) || []).length + ' words</b></div>' +
+        '<div class="kv"><span>구조 표지어</span><b>' + r.enumCount + '개 / 요구 ' + r.condN + '가지</b></div>' +
+      '</div>'
+    ) : (
+      '<button class="btn btn-soft mt" data-act="showModel">📖 모범 답변과 핵심 표현 보기</button>'
+    );
+
+    return stepsBar(4) +
+      '<div class="score-hero mt">' +
+        '<div class="sh-top">' + ringSVG(r.total) +
+          '<div class="sh-txt"><div class="grade">' + r.grade + ' · RUBRIC</div>' +
+          '<h2>' + esc(r.gdesc) + '</h2>' +
+          '<p>' + esc(q.cond) + '</p></div>' +
+        '</div>' +
+        '<div class="sh-meta">' +
+          '<span>⏱ ' + mmss(r.seconds) + ' / ' + (p.answer ? mmss(p.answer) : '자유') + '</span>' +
+          '<span>💬 ' + r.words + ' words</span>' +
+          '<span>⚡ ' + r.wpm + ' WPM</span>' +
+          '<span>🏷 ' + areaName(q.area) + '</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<div class="row" style="margin-bottom:12px"><b class="h3">루브릭 점수</b><span class="sp"></span>' +
+        '<span class="badge ' + (r.total >= 80 ? 't' : r.total >= 60 ? 'b' : 'a') + '">' + (r.total >= 80 ? '상위권' : r.total >= 60 ? '안정권' : '보완 필요') + '</span></div>' +
+        '<div class="rubric">' +
+          rubricRow('내용 충족', r.parts.content, 35, 'c1') +
+          rubricRow('구조·논리', r.parts.structure, 25, 'c2') +
+          rubricRow('언어·표현', r.parts.language, 20, 'c3') +
+          rubricRow('전달력·시간', r.parts.delivery, 20, 'c4') +
+        '</div>' +
+        '<div class="metrics mt">' +
+          '<div class="metric"><b>' + r.wpm + '</b><span>WPM</span><em>권장 120~150</em></div>' +
+          '<div class="metric"><b>' + r.words + '</b><span>단어 수</span><em>목표 ' + r.targetWords + '±</em></div>' +
+          '<div class="metric"><b>' + r.sentences + '</b><span>문장 수</span><em>평균 ' + r.avgSentence + '단어</em></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<div class="row"><b class="h3">핵심 개념 커버리지</b><span class="sp"></span><span class="tiny">' + (r.coverage != null ? Math.round(r.coverage * 100) + '%' : '—') + '</span></div>' +
+        '<div class="kw-grid mt-s">' + kw + '</div>' +
+        '<p class="tiny" style="margin-top:9px">점선 표시는 답변에 등장하지 않은 개념입니다. 한국어 뜻은 길게 눌러 확인하세요.</p>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<div class="row" style="margin-bottom:11px"><b class="h3">잘한 점</b><span class="sp"></span><span class="badge t">KEEP</span></div>' +
+        '<div class="advice">' + strengths + '</div>' +
+        '<div class="divider"></div>' +
+        '<div class="row" style="margin-bottom:11px"><b class="h3">구체적 개선 조언</b><span class="sp"></span><span class="badge a">NEXT</span></div>' +
+        '<div class="advice">' + fixes + '</div>' +
+      '</div>' +
+
+      '<div class="ai-card mt" id="aiCard">' + aiCardHTML() + '</div>' +
+
+      modelBlock +
+
+      '<div class="mt-l">' +
+        '<button class="btn btn-primary" data-act="again">이 문항 다시 답변하기</button>' +
+        '<div class="btn-row mt-s">' +
+          '<button class="btn btn-ghost" data-act="next">다음 문항</button>' +
+          '<button class="btn btn-ghost" data-act="go" data-screen="home">홈으로</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function highlight(text, exprs) {
+    var out = esc(text);
+    (exprs || []).forEach(function (e) {
+      var en = String(e[0] || '');
+      if (!en) return;
+      try {
+        var re = new RegExp('(' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&#39;/g, "['’]") + ')', 'gi');
+        out = out.replace(re, '<mark>$1</mark>');
+      } catch (err) {}
+    });
+    return out;
+  }
+
+  function aiCardHTML() {
+    var hasKey = SET.aiProvider !== 'off' && SET.aiKey;
+    if (!hasKey) {
+      return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">선택</span></div>' +
+        '<p class="sub" style="margin-top:8px">Gemini 또는 OpenAI API 키를 넣으면 실제 면접관 관점의 정밀 채점, 문장 교정(Before → After), 맞춤 조언을 받을 수 있습니다. 기본 루브릭 평가는 키 없이도 그대로 동작합니다.</p>' +
+        '<button class="btn btn-sm btn-soft mt-s" data-act="go" data-screen="settings">API 키 설정하기</button>';
+    }
+    if (S.aiBusy) {
+      return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">분석 중</span></div>' +
+        '<div class="ai-loading mt-s"><span class="spinner"></span><span>면접관 관점으로 답변을 분석하고 있습니다…</span></div>';
+    }
+    if (S.aiError) {
+      return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge r">오류</span></div>' +
+        '<p class="sub" style="margin-top:8px;color:var(--rose)">' + esc(S.aiError) + '</p>' +
+        '<div class="btn-row mt-s"><button class="btn btn-sm btn-soft" data-act="ai">다시 시도</button>' +
+        '<button class="btn btn-sm btn-ghost" data-act="go" data-screen="settings">설정 확인</button></div>';
+    }
+    var a = S.ai;
+    if (!a) {
+      return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">준비됨</span></div>' +
+        '<p class="sub" style="margin-top:8px">' + (SET.aiProvider === 'gemini' ? 'Gemini' : 'OpenAI') + '로 문장 교정과 맞춤 조언을 받습니다.</p>' +
+        '<button class="btn btn-sm btn-soft mt-s" data-act="ai">AI 심층 평가 받기</button>';
+    }
+    var corrections = (a.corrections || []).slice(0, 4).map(function (c) {
+      return '<div class="corr"><div class="cb">' + esc(c.before || '') + '</div>' +
+        '<div class="ca">' + esc(c.after || '') + '</div>' +
+        (c.why ? '<div class="cw">' + esc(c.why) + '</div>' : '') + '</div>';
+    }).join('');
+    return '<div class="ai-head"><span class="ai-orb">✦</span><b class="h3">AI 심층 평가</b><span class="sp"></span>' +
+      '<span class="badge v">' + esc(a.band || '') + ' · ' + (a.total != null ? a.total : '—') + '점</span></div>' +
+      (a.summary ? '<p class="ai-body" style="margin-top:9px">' + esc(a.summary) + '</p>' : '') +
+      (a.strengths && a.strengths.length ? '<div class="mt-s"><b class="tiny" style="color:var(--violet)">STRENGTHS</b><div class="advice" style="margin-top:5px">' +
+        a.strengths.map(function (s) { return '<div class="adv good"><span class="n">✓</span><span>' + esc(s) + '</span></div>'; }).join('') + '</div></div>' : '') +
+      (a.improvements && a.improvements.length ? '<div class="mt-s"><b class="tiny" style="color:var(--violet)">IMPROVE</b><div class="advice" style="margin-top:5px">' +
+        a.improvements.map(function (s, i) { return '<div class="adv"><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></div>'; }).join('') + '</div></div>' : '') +
+      (corrections ? '<div class="mt-s"><b class="tiny" style="color:var(--violet)">CORRECTIONS</b><div class="correct" style="margin-top:5px">' + corrections + '</div></div>' : '') +
+      (a.nextDrill ? '<div class="notice mt-s" style="background:#fff;border-color:#DDD6FE"><span>🎯</span><span><b>다음 연습</b> · ' + esc(a.nextDrill) + '</span></div>' : '') +
+      '<button class="btn btn-xs btn-ghost mt-s" data-act="ai">다시 평가</button>';
+  }
+
+  function afterResult() {
+    requestAnimationFrame(function () {
+      var v = document.querySelector('.ring .val');
+      if (v) v.style.strokeDashoffset = v.getAttribute('data-off');
+      document.querySelectorAll('.rub-bar i').forEach(function (el) {
+        el.style.width = el.getAttribute('data-w') + '%';
+      });
+    });
+  }
+
+  /* ---------------- history ---------------- */
+  function renderHistory() {
+    var his = loadHistory();
+    var avg = avgScore();
+    var body;
+    if (!his.length) {
+      body = '<div class="empty"><span class="e-ico">🗂</span>아직 연습 기록이 없습니다.<br>문항을 하나 골라 첫 답변을 남겨 보세요.</div>';
+    } else {
+      body = his.map(function (h) {
+        var g = h.score >= 80 ? 'a' : h.score >= 60 ? 'b' : h.score >= 45 ? 'c' : 'd';
+        return '<button class="hitem" data-act="detail" data-id="' + h.id + '" style="width:100%;text-align:left">' +
+          '<span class="hscore ' + g + '">' + Math.round(h.score) + '</span>' +
+          '<span style="min-width:0;flex:1"><span class="hq">' + esc(h.qtext) + '</span>' +
+          '<span class="hm">' + fmtDate(h.date) + ' · ' + areaName(h.area) + ' · ' + mmss(h.seconds) + ' · ' + h.words + ' words</span></span>' +
+          '<span class="qm" style="color:#CBD5E1">' + ICON.arrow + '</span></button>';
+      }).join('');
+    }
+    return '<div class="hero" style="padding-top:16px"><h1 style="font-size:21px">연습 기록</h1>' +
+      '<p>' + his.length + '회 연습 · 평균 ' + (avg == null ? '–' : avg) + '점 · 기록은 이 브라우저에만 저장됩니다.</p></div>' +
+      '<div class="card pad mt-s">' + body + '</div>' +
+      (his.length ? '<button class="btn btn-ghost mt" data-act="clearHistory">기록 모두 지우기</button>' : '') +
+      '<button class="btn btn-primary mt-s" data-act="go" data-screen="home">연습하러 가기</button>';
+  }
+
+  function renderDetail() {
+    var his = loadHistory();
+    var h = null;
+    for (var i = 0; i < his.length; i++) if (his[i].id === S.detailId) h = his[i];
+    if (!h) { S.screen = 'history'; return renderHistory(); }
+    var q = { q: h.qtext, cond: h.cond, condN: h.condN, k: (h.keys || []), area: h.area };
+    for (var j = 0; j < QUESTIONS.length; j++) if (QUESTIONS[j].id === h.qid) q = QUESTIONS[j];
+    var p = { answer: h.preset === 'free' ? 0 : PRESETS.filter(function (x) { return x.id === h.preset; })[0] ? PRESETS.filter(function (x) { return x.id === h.preset; })[0].answer : 300 };
+    var r = evaluate(q, h.text || '', h.seconds || 1, p);
+    var kw = r.hits.map(function (x) {
+      return '<span class="kw ' + (x.hit ? 'hit' : 'miss') + '">' + esc(x.w) + '</span>';
+    }).join('');
+    return '<div class="card pad mt">' +
+      '<div class="row"><span class="badge v">' + fmtDate(h.date) + '</span><span class="badge b">' + areaName(h.area) + '</span><span class="sp"></span><b class="mono" style="font-size:19px">' + Math.round(h.score) + '점</b></div>' +
+      '<p class="q-en" style="font-size:14.5px;margin-top:10px">' + esc(h.qtext) + '</p>' +
+      '<div class="kv mt-s"><span>답변 시간</span><b>' + mmss(h.seconds) + '</b></div>' +
+      '<div class="kv"><span>단어 수</span><b>' + h.words + '</b></div>' +
+      '<div class="kv"><span>속도</span><b>' + r.wpm + ' WPM</b></div>' +
+      '</div>' +
+      '<div class="card pad mt"><b class="h3">내 답변</b>' +
+      '<p class="sub" style="white-space:pre-wrap;color:var(--ink-2);font-size:13px;margin-top:8px">' + (h.text ? esc(h.text) : '(답변 없음)') + '</p>' +
+      (kw ? '<div class="kw-grid mt">' + kw + '</div>' : '') +
+      '</div>' +
+      '<div class="card pad mt"><b class="h3">당시 개선 조언</b><div class="advice mt-s">' +
+      r.fixes.map(function (s, i) { return '<div class="adv warn"><span class="n">' + (i + 1) + '</span><span>' + esc(s) + '</span></div>'; }).join('') +
+      '</div></div>' +
+      '<div class="btn-row mt-l"><button class="btn btn-ghost" data-act="go" data-screen="history">목록</button>' +
+      '<button class="btn btn-primary" data-act="start" data-id="' + h.qid + '">이 문항 다시 연습</button></div>' +
+      (h.qid && h.qid !== 'custom' ? '<button class="btn btn-soft mt-s" data-act="open" data-id="' + h.qid + '">모범 답변·힌트 다시 보기</button>' : '');
+  }
+
+  /* ---------------- settings ---------------- */
+  function renderSettings() {
+    var voices = VOICES.filter(function (v) { return /^en/i.test(v.lang || ''); });
+    var voiceOpts = '<option value="">자동 (기기 기본 영어 음성)</option>' + voices.map(function (v) {
+      return '<option value="' + esc(v.voiceURI) + '" ' + (SET.voice === v.voiceURI ? 'selected' : '') + '>' + esc(v.name + ' · ' + v.lang) + '</option>';
+    }).join('');
+
+    return '<div class="hero" style="padding-top:16px"><h1 style="font-size:21px">설정</h1>' +
+      '<p>면접 진행 방식과 음성, AI 평가를 조정합니다. 모든 값은 이 브라우저에만 저장됩니다.</p></div>' +
+
+      '<div class="card pad mt">' +
+        '<b class="h3">응시 정보</b>' +
+        '<div class="field"><label>관리번호 (입실 인사에 사용)</label>' +
+        '<input class="input" id="setCandidate" inputmode="numeric" placeholder="예: 15" value="' + esc(SET.candidate) + '">' +
+        '<div class="hint">“Good morning. I am candidate number ' + esc(SET.candidate || '15') + '.” — 성명·수험번호는 말하지 않습니다.</div></div>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<b class="h3">면접관 음성</b>' +
+        '<div class="field"><label>음성 속도</label><div class="seg" id="rateSeg">' +
+          [0.85, 1, 1.1].map(function (r) {
+            return '<button class="' + (Math.abs(SET.rate - r) < 0.01 ? 'on' : '') + '" data-act="rate" data-v="' + r + '">' + r.toFixed(2).replace(/0$/, '') + 'x</button>';
+          }).join('') + '</div>' +
+          '<div class="hint">실제 면접관은 또박또박 말합니다. 1.0x로 듣고 익숙해지면 1.1x로도 연습해 보세요.</div></div>' +
+        '<div class="field"><label>음성 선택</label><select class="input" id="setVoice">' + voiceOpts + '</select>' +
+          '<div class="hint">목록이 비어 있으면 기기의 기본 영어 음성을 사용합니다.</div></div>' +
+        '<div class="field"><button class="btn btn-sm btn-ghost" data-act="testVoice">🔊 음성 미리 듣기</button></div>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<b class="h3">진행 방식</b>' +
+        '<div class="switch"><div><div class="s-t">질문 자동 읽기</div><div class="s-d">문항 화면에 들어가면 질문을 영어로 읽어 줍니다</div></div>' +
+        '<div class="tog ' + (SET.autoPlay ? 'on' : '') + '" data-act="toggle" data-k="autoPlay" role="switch" aria-checked="' + SET.autoPlay + '"></div></div>' +
+        '<div class="switch"><div><div class="s-t">시간 종료 시 자동 전환</div><div class="s-d">시간이 끝나면 자동으로 다음 단계로 넘어갑니다</div></div>' +
+        '<div class="tog ' + (SET.autoAdvance ? 'on' : '') + '" data-act="toggle" data-k="autoAdvance" role="switch" aria-checked="' + SET.autoAdvance + '"></div></div>' +
+        '<div class="switch"><div><div class="s-t">30초 남음 알림</div><div class="s-d">소리와 진동으로 마무리 시점을 알려 줍니다</div></div>' +
+        '<div class="tog ' + (SET.countWarn ? 'on' : '') + '" data-act="toggle" data-k="countWarn" role="switch" aria-checked="' + SET.countWarn + '"></div></div>' +
+      '</div>' +
+
+      '<div class="card pad mt">' +
+        '<div class="row"><b class="h3">AI 심층 평가</b><span class="sp"></span><span class="badge v">선택</span></div>' +
+        '<p class="tiny" style="margin-top:6px">키 없이도 기본 루브릭 평가가 동작합니다. 키를 넣으면 실제 면접관 관점의 채점·문장 교정·맞춤 조언을 추가로 받습니다. 키는 <b>이 브라우저(localStorage)</b>에만 저장되며 서버로 보내지 않습니다.</p>' +
+        '<div class="field"><label>제공자</label><div class="seg">' +
+          [['off', '사용 안 함'], ['gemini', 'Gemini'], ['openai', 'OpenAI']].map(function (x) {
+            return '<button class="' + (SET.aiProvider === x[0] ? 'on' : '') + '" data-act="provider" data-v="' + x[0] + '">' + x[1] + '</button>';
+          }).join('') + '</div></div>' +
+        '<div class="field"><label>API 키</label>' +
+          '<input class="input" id="setAiKey" type="password" autocomplete="off" spellcheck="false" placeholder="' + (SET.aiProvider === 'gemini' ? 'AIza...' : SET.aiProvider === 'openai' ? 'sk-...' : '제공자를 먼저 선택하세요') + '" value="' + esc(SET.aiKey) + '">' +
+          '<div class="hint">Gemini: aistudio.google.com/apikey · OpenAI: platform.openai.com/api-keys</div></div>' +
+        '<div class="field"><label>모델 (선택)</label>' +
+          '<input class="input" id="setAiModel" placeholder="' + (SET.aiProvider === 'gemini' ? '자동 선택 (권장)' : 'gpt-4o-mini') + '" value="' + esc(SET.aiModel) + '">' +
+          '<div class="hint">비워 두면 사용 가능한 모델을 자동으로 찾습니다.</div></div>' +
+        '<div class="btn-row mt-s"><button class="btn btn-sm btn-soft" data-act="saveSettings">설정 저장</button>' +
+        '<button class="btn btn-sm btn-ghost" data-act="testAI">연결 테스트</button></div>' +
+      '</div>' +
+
+      '<button class="btn btn-primary mt" data-act="saveClose">저장하고 닫기</button>' +
+      '<p class="footer-note">음성인식·음성읽기는 브라우저 기능이라 기기와 브라우저에 따라 동작이 다릅니다.<br>Chrome(Android)에서 가장 안정적으로 동작합니다.</p>';
+  }
+
+  /* ---------------- bank ---------------- */
+  function renderBank() {
+    var groups = AREAS.filter(function (a) { return a.id !== 'all'; }).map(function (a) {
+      var qs = QUESTIONS.filter(function (q) { return q.area === a.id; });
+      return '<div class="section-h"><h2>' + a.name + '</h2><span>' + qs.length + '문항</span></div>' +
+        '<div class="qlist">' + qs.map(function (q, i) {
+          return '<button class="qitem" data-act="open" data-id="' + q.id + '"><span class="qn">' + (i + 1) + '</span>' +
+            '<span style="min-width:0;flex:1"><span class="qt">' + esc(q.q) + '</span>' +
+            '<span class="qa">' + q.tags.join(' · ') + ' · ' + q.cond + '</span></span>' +
+            '<span class="qm">' + ICON.arrow + '</span></button>';
+        }).join('') + '</div>';
+    }).join('');
+    return '<div class="hero" style="padding-top:16px"><h1 style="font-size:21px">문제 은행</h1>' +
+      '<p>' + QUESTIONS.length + '문항 · 기출 유형과 대구 시책을 반영했습니다. 문항을 누르면 핵심 요지·구조 힌트·모범 답변을 볼 수 있습니다.</p></div>' +
+      groups;
+  }
+
+  /* ---------------- bottom sheet ---------------- */
+  function openSheet(qid) {
+    var q = null;
+    for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === qid) q = QUESTIONS[i];
+    if (!q) return;
+    var host = document.getElementById('overlay');
+    host.innerHTML =
+      '<div class="mask show" data-act="closeSheet"><div class="sheet" data-stop="1">' +
+        '<div class="grab"></div>' +
+        '<div class="sheet-h"><span class="badge v">' + areaName(q.area) + '</span>' +
+          '<button class="icon-btn" data-act="closeSheet" aria-label="닫기">✕</button></div>' +
+        '<p class="q-en" style="font-size:15.5px">' + esc(q.q) + '</p>' +
+        '<div class="q-cond" style="margin-top:12px"><span>📌</span><span><b>평가 조건</b> · ' + esc(q.cond) + '</span></div>' +
+        '<div class="notice mt-s" style="display:block"><b>한국어 핵심 요지</b><br>' + esc(q.ko) + '</div>' +
+        '<div class="divider"></div>' +
+        '<b class="h3">구조 힌트</b>' +
+        '<div class="advice mt-s">' + q.hints.map(function (h, i) {
+          return '<div class="adv"><span class="n">' + (i + 1) + '</span><span>' + esc(h) + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="divider"></div>' +
+        '<div class="row"><b class="h3">모범 답변</b><span class="sp"></span>' +
+          '<button class="btn btn-xs btn-soft" data-act="ttsModel" data-id="' + q.id + '">' + ICON.speaker + ' 듣기</button></div>' +
+        '<div class="model-en mt-s">' + highlight(q.model, q.expr) + '</div>' +
+        '<div class="exp">' + q.expr.map(function (e) {
+          return '<div class="exp-row"><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + '</span></div>';
+        }).join('') + '</div>' +
+        '<button class="btn btn-primary mt" data-act="start" data-id="' + q.id + '">이 문항으로 연습 시작</button>' +
+      '</div></div>';
+  }
+  function closeSheet() {
+    var host = document.getElementById('overlay');
+    if (host) host.innerHTML = '';
+    stopSpeak();
+  }
+
+  function openCustom() {
+    var host = document.getElementById('overlay');
+    host.innerHTML =
+      '<div class="mask show" data-act="closeSheet"><div class="sheet" data-stop="1">' +
+        '<div class="grab"></div>' +
+        '<div class="sheet-h"><b class="h3">직접 질문으로 연습</b><button class="icon-btn" data-act="closeSheet" aria-label="닫기">✕</button></div>' +
+        '<p class="tiny">영어 면접 질문을 그대로 붙여 넣으세요. 요구 개수를 고르면 채점 기준에 반영됩니다.</p>' +
+        '<div class="field"><label>질문 (English)</label>' +
+        '<textarea id="customQ" style="min-height:104px" placeholder="e.g. How would you teach phonics to struggling readers in Grade 3? Give three strategies."></textarea></div>' +
+        '<div class="field"><label>요구 개수</label><div class="seg" id="customN">' +
+          '<button class="on" data-act="customN" data-v="2">2가지</button>' +
+          '<button data-act="customN" data-v="3">3가지</button>' +
+          '<button data-act="customN" data-v="0">제한 없음</button></div></div>' +
+        '<button class="btn btn-primary mt" data-act="startCustom">이 질문으로 시작</button>' +
+      '</div></div>';
+    S.customN = 2;
+  }
+
+  /* ============================================================
+     AI 평가
+     ============================================================ */
+  function AIError(status, detail) {
+    this.status = status; this.detail = detail || '';
+  }
+  var autoModel = '';
+
+  function aiPrompt(q, text, r, p) {
+    var keys = (q.k || []).map(function (x) { return (KEY_LABEL[x[0]] || x[0]) + '(' + x[1] + ')'; }).join(', ');
+    return '당신은 대구광역시 초등교사 임용 2차 영어면접의 수석 면접위원입니다.\n' +
+      '지원자가 아래 문항에 영어로 구두 답변했습니다. 실제 면접관 관점에서 냉정하고 구체적으로 평가하고, 반드시 JSON만 출력하세요.\n\n' +
+      '[문항]\n' + q.q + '\n\n' +
+      '[요구 조건] ' + (q.cond || '') + ' (' + (q.condN || 3) + '가지)\n' +
+      '[핵심 개념] ' + (keys || '(지정 없음)') + '\n' +
+      '[답변 시간] ' + Math.round(r.seconds) + '초 / 권장 ' + (p.answer ? p.answer + '초' : '자유') + ' / ' + r.words + '단어 / ' + r.wpm + ' WPM\n' +
+      '[답변]\n' + (text || '(빈 답변)') + '\n\n' +
+      '평가 기준: ① 문항이 요구한 조건의 개수와 내용 충족 ② 논리 구조(두괄식, 표지어, 구체적 예시) ③ 영어 표현의 정확성·유창성 ④ 전달력(속도·분량·자신감).\n' +
+      '배점: total 100점, parts는 content 35 / structure 25 / language 20 / delivery 20 만점.\n\n' +
+      '출력 JSON 스키마:\n' +
+      '{"band":"A+","total":88,"parts":{"content":32,"structure":21,"language":17,"delivery":18},' +
+      '"summary":"두 문장 총평","strengths":["..."],"improvements":["가장 중요한 개선 3가지, 실행 방법 포함"],' +
+      '"corrections":[{"before":"지원자 답변의 실제 문장","after":"교정 문장","why":"이유(한국어)"}],' +
+      '"missing":["빠진 핵심 개념"],"nextDrill":"다음 연습에서 할 한 가지"}\n\n' +
+      '규칙: corrections는 최대 4개이며 before는 답변에 실제로 있는 문장만. 답변이 비었거나 너무 짧으면 그 사실을 summary에 분명히 쓰세요. 한국어로 서술하되 영어 표현은 그대로 인용하세요. JSON 외의 텍스트는 출력하지 마세요.';
+  }
+
+  function parseAIJson(txt) {
+    var s = String(txt || '').trim();
+    s = s.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    var a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    return JSON.parse(s);
+  }
+
+  async function geminiPick(key) {
+    if (autoModel) return autoModel;
+    var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key));
+    if (!res.ok) throw new AIError(res.status, await res.text().catch(function () { return ''; }));
+    var j = await res.json();
+    var cands = (j.models || []).filter(function (m) {
+      return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0 && !/embedding|aqa/i.test(m.name || '');
+    });
+    if (!cands.length) throw new AIError(404, 'no model');
+    cands.sort(function (a, b) { return scoreModel(b.name) - scoreModel(a.name); });
+    return cands[0].name.replace(/^models\//, '');
+  }
+  function scoreModel(name) {
+    name = name || ''; var s = 0;
+    if (/flash/.test(name)) s += 10;
+    if (/2\.5/.test(name)) s += 6;
+    if (/lite|8b|small/i.test(name)) s -= 4;
+    if (/exp|preview/.test(name)) s -= 2;
+    return s;
+  }
+
+  async function callGemini(prompt) {
+    var key = SET.aiKey;
+    var model = SET.aiModel || await geminiPick(key);
+    var body = {
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.35, responseMimeType: 'application/json', maxOutputTokens: 2048 }
+    };
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+    var res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.status === 404 && SET.aiModel) {
+      autoModel = ''; SET.aiModel = '';
+      model = await geminiPick(key);
+      url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+      res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    }
+    if (!res.ok) throw new AIError(res.status, await res.text().catch(function () { return ''; }));
+    var j = await res.json();
+    var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+    var txt = parts.map(function (p) { return p.text || ''; }).join('');
+    if (!txt) throw new AIError(204, 'empty');
+    return { model: model, text: txt };
+  }
+
+  async function callOpenAI(prompt) {
+    var model = SET.aiModel || 'gpt-4o-mini';
+    var body = {
+      model: model,
+      temperature: 0.35,
+      response_format: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: 'You are a strict but fair elementary English interview examiner. Reply with JSON only.' },
+        { role: 'user', content: prompt }
+      ]
+    };
+    var res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + SET.aiKey },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new AIError(res.status, await res.text().catch(function () { return ''; }));
+    var j = await res.json();
+    var txt = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (!txt) throw new AIError(204, 'empty');
+    return { model: model, text: txt };
+  }
+
+  function aiErrorText(err) {
+    var st = err && err.status;
+    var d = String((err && err.detail) || '');
+    if (/quota|credit|billing|insufficient/i.test(d) && st === 429) return 'API 사용 한도 또는 크레딧이 부족합니다(429). 결제·잔액을 확인하거나 다른 키를 넣어 주세요.';
+    if (st === 401 || st === 403) return 'API 키가 올바르지 않거나 권한이 없습니다(' + st + '). 설정에서 키를 확인해 주세요.';
+    if (st === 429) return 'API 사용 한도에 걸렸습니다(429). 잠시 후 다시 시도하세요.';
+    if (st === 404) return '모델을 찾지 못했습니다(404). 설정의 모델을 비워 자동 선택으로 두거나 다른 모델명을 넣어 주세요.';
+    if (st === 204) return 'AI가 빈 응답을 보냈습니다. 다시 시도해 주세요.';
+    if (!st) return '네트워크 오류로 AI에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.';
+    return 'AI 평가에 실패했습니다(' + st + '). 잠시 후 다시 시도해 주세요.';
+  }
+
+  async function runAI() {
+    if (S.aiBusy) return;
+    var q = currentQ(), r = S.result;
+    if (!q || !r) return;
+    if (!SET.aiKey || SET.aiProvider === 'off') { toast('설정에서 API 키를 먼저 입력하세요'); S.screen = 'settings'; render(); return; }
+    S.aiBusy = true; S.aiError = ''; S.ai = null;
+    var card = document.getElementById('aiCard');
+    if (card) card.innerHTML = aiCardHTML();
+    var p = preset();
+    try {
+      var prompt = aiPrompt(q, S.answer, r, p);
+      var out = (SET.aiProvider === 'gemini') ? await callGemini(prompt) : await callOpenAI(prompt);
+      var data = parseAIJson(out.text);
+      data.__model = out.model;
+      S.ai = data;
+    } catch (err) {
+      S.aiError = aiErrorText(err);
+    }
+    S.aiBusy = false;
+    if (S.screen === 'result') {
+      var c2 = document.getElementById('aiCard');
+      if (c2) c2.innerHTML = aiCardHTML();
+    }
+  }
+
+  async function testAI() {
+    readSettingsFromDom();
+    if (!SET.aiKey || SET.aiProvider === 'off') { toast('제공자와 API 키를 먼저 입력하세요'); return; }
+    toast('연결을 확인하는 중입니다…');
+    try {
+      var out;
+      if (SET.aiProvider === 'gemini') {
+        out = await callGemini('Reply with exactly this JSON: {"ok":true}');
+      } else {
+        out = await callOpenAI('Reply with exactly this JSON: {"ok":true}');
+      }
+      var j = parseAIJson(out.text);
+      toast('연결 성공 · ' + out.model + (j && j.ok ? '' : ''));
+    } catch (err) {
+      toast(aiErrorText(err));
+    }
+  }
+
+  /* ============================================================
+     이벤트
+     ============================================================ */
+  var customN = 2;
+
+  function go(screen) {
+    stopSpeak();
+    if (screen !== 'answer') stopRec();
+    S.screen = screen;
+    if (screen === 'q') S.showKo = false;
+    render();
+  }
+
+  function startQuestion(id) {
+    closeSheet();
+    var q = null;
+    if (id === 'custom') q = S.custom;
+    else for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === id) q = QUESTIONS[i];
+    if (!q) return;
+    S.qid = id;
+    S.memo = '';
+    S.answer = '';
+    S.result = null; S.ai = null; S.aiError = '';
+    S.showModel = false;
+    go('q');
+  }
+
+  function nextQuestion() {
+    var list = pool();
+    if (!list.length) list = QUESTIONS;
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === S.qid) idx = i;
+    var next = list[(idx + 1) % list.length];
+    startQuestion(next.id);
+  }
+
+  function readSettingsFromDom() {
+    var c = document.getElementById('setCandidate');
+    if (c) SET.candidate = c.value.trim();
+    var k = document.getElementById('setAiKey');
+    if (k) SET.aiKey = k.value.trim();
+    var m = document.getElementById('setAiModel');
+    if (m) SET.aiModel = m.value.trim();
+    var v = document.getElementById('setVoice');
+    if (v) SET.voice = v.value;
+    saveSettings(SET);
+  }
+
+  function clearHistory() {
+    saveHistoryList([]);
+    toast('연습 기록을 모두 지웠습니다');
+    render();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    var id = t.getAttribute('data-id');
+    var v = t.getAttribute('data-v');
+
+    if (t.hasAttribute('data-stop')) { ev.stopPropagation(); }
+
+    switch (act) {
+      case 'go':
+        go(t.getAttribute('data-screen'));
+        break;
+      case 'back':
+        if (S.screen === 'q' || S.screen === 'prep' || S.screen === 'answer') go('home');
+        else if (S.screen === 'result') go('home');
+        else if (S.screen === 'detail') go('history');
+        else go('home');
+        break;
+      case 'preset':
+        S.presetId = id; render(); break;
+      case 'area':
+        S.area = id; render(); break;
+      case 'start':
+        startQuestion(id); break;
+      case 'open':
+        openSheet(id); break;
+      case 'closeSheet':
+        if (ev.target.closest('.sheet') && t.classList.contains('mask')) break;
+        closeSheet(); break;
+      case 'custom':
+        openCustom(); break;
+      case 'customN':
+        customN = parseInt(v, 10);
+        document.querySelectorAll('#customN button').forEach(function (b) { b.classList.toggle('on', b === t); });
+        break;
+      case 'startCustom':
+        var ta = document.getElementById('customQ');
+        var txt = ta ? ta.value.trim() : '';
+        if (!txt) { toast('질문을 입력해 주세요'); return; }
+        S.custom = {
+          id: 'custom', area: 'all', tags: ['직접 입력'], q: txt,
+          ko: '직접 입력한 질문입니다. 요구 개수에 맞춰 답변 구조를 만드세요.',
+          cond: customN ? customN + '가지 방안 + 구체적 예시' : '자유 구성',
+          condN: customN || 3,
+          k: [],
+          hints: ['두괄식으로 결론을 먼저 말하고, “First / Second / Finally”로 개수를 드러내세요.', '각 방안에 교실 장면(누가·언제·어떻게)을 하나씩 붙이세요.', '“That’s all. Thank you.”로 종료하세요.'],
+          model: '', modelKo: '직접 입력 문항은 AI 심층 평가(설정에서 키 입력)를 사용하면 문장 교정과 맞춤 모범 표현을 받을 수 있습니다.',
+          expr: []
+        };
+        startQuestion('custom');
+        break;
+      case 'toPrep':
+        stopSpeak(); go('prep'); break;
+      case 'toAnswer':
+        stopSpeak(); go('answer');
+        if (SR) setTimeout(function () { if (S.screen === 'answer' && !R.active) startRec(); }, 350);
+        break;
+      case 'mic':
+        if (R.active) stopRec(); else startRec();
+        break;
+      case 'appendClosing':
+        var ta2 = document.getElementById('answerText');
+        if (!ta2) break;
+        if (/that'?s all/i.test(ta2.value)) { toast('이미 종료 인사가 있습니다'); break; }
+        ta2.value = (ta2.value.trim() ? ta2.value.trim() + ' ' : '') + "That's all. Thank you.";
+        S.answer = ta2.value; updateWC();
+        break;
+      case 'finish':
+        finishAnswer(false); break;
+      case 'tts':
+        var what = t.getAttribute('data-what');
+        var q = currentQ();
+        if (!q) break;
+        if (speaking()) { stopSpeak(); break; }
+        if (what === 'model') {
+          if (q.model) speak(q.model, SET.rate);
+          else toast('이 문항에는 기본 모범 답변이 없습니다');
+        } else speak(q.q, SET.rate);
+        break;
+      case 'ttsModel':
+        var qm = null;
+        for (var i2 = 0; i2 < QUESTIONS.length; i2++) if (QUESTIONS[i2].id === id) qm = QUESTIONS[i2];
+        if (qm) speak(qm.model, SET.rate);
+        break;
+      case 'rate':
+        SET.rate = parseFloat(v); saveSettings(SET); render();
+        break;
+      case 'toggleKo':
+        S.showKo = !S.showKo;
+        var box = document.querySelector('.q-ko');
+        if (box) box.classList.toggle('show', S.showKo);
+        break;
+      case 'showModel':
+        S.showModel = true; render(); break;
+      case 'again':
+        S.answer = ''; S.result = null; S.ai = null; S.aiError = '';
+        go('answer');
+        if (SR) setTimeout(function () { if (S.screen === 'answer' && !R.active) startRec(); }, 350);
+        break;
+      case 'next':
+        nextQuestion(); break;
+      case 'ai':
+        runAI(); break;
+      case 'detail':
+        S.detailId = id; go('detail'); break;
+      case 'clearHistory':
+        clearHistory(); break;
+      case 'provider':
+        readSettingsFromDom();
+        SET.aiProvider = v; saveSettings(SET); render(); break;
+      case 'toggle':
+        readSettingsFromDom();
+        var k = t.getAttribute('data-k');
+        SET[k] = !SET[k]; saveSettings(SET);
+        t.classList.toggle('on', SET[k]);
+        t.setAttribute('aria-checked', String(SET[k]));
+        break;
+      case 'saveSettings':
+        readSettingsFromDom();
+        toast('저장했습니다');
+        if (S.screen !== 'settings') go('home');
+        break;
+      case 'saveClose':
+        readSettingsFromDom();
+        toast('저장했습니다');
+        go('home');
+        break;
+      case 'testAI':
+        testAI(); break;
+      case 'testVoice':
+        speak('Good morning. I am candidate number ' + (SET.candidate || '15') + '. Thank you for the question.', SET.rate);
+        break;
+    }
+  });
+
+  /* 시트 배경 클릭만 닫기 */
+  document.addEventListener('mousedown', function (ev) {
+    var mask = ev.target.closest('.mask');
+    if (mask && !ev.target.closest('.sheet')) closeSheet();
+  });
+
+  document.addEventListener('change', function (ev) {
+    if (ev.target.id === 'setAiKey' || ev.target.id === 'setAiModel' || ev.target.id === 'setCandidate' || ev.target.id === 'setVoice') {
+      readSettingsFromDom();
+    }
+  });
+
+  /* 브라우저 뒤로가기 = 앱 뒤로가기 */
+  history.replaceState({ s: 'home' }, '');
+  window.addEventListener('popstate', function () {
+    if (S.screen !== 'home') { go('home'); history.pushState({ s: 'home' }, ''); }
+  });
+
+  /* ---------- start ---------- */
+  render();
+
+  /* 테스트·디버깅용 (화면에는 노출되지 않음) */
+  window.__app = {
+    state: S, go: go, start: startQuestion, finish: finishAnswer,
+    evaluate: evaluate, questions: QUESTIONS, settings: SET, openSheet: openSheet
+  };
+})();
+
+</script>
+</body>
+</html>

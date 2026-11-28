@@ -294,6 +294,14 @@ input,textarea,select{font:inherit;color:inherit}
 .progress i.warn{background:linear-gradient(90deg,#FBBF24,#F59E0B)}
 .progress i.danger{background:linear-gradient(90deg,#FB7185,#E11D48)}
 .timer-foot{display:flex;justify-content:space-between;width:100%;margin-top:7px;font-size:10.5px;color:var(--muted-2);font-weight:620}
+.q-mini{
+  margin-top:12px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-family:var(--serif);font-size:12.5px;line-height:1.55;color:#243349;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.q-mini b{font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--brand-2);display:block;margin-bottom:3px}
+.q-mini.tall{-webkit-line-clamp:9;font-size:13px;line-height:1.6}
+.q-mini.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;font-size:12px;padding:10px 12px}
 
 /* prep memo */
 .memo-lab{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 7px}

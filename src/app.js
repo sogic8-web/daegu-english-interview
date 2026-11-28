@@ -715,6 +715,7 @@
     try { memo = localStorage.getItem(LS.memo + q.id) || ''; } catch (e) {}
     if (S.memo) memo = S.memo;
     return stepsBar(2) +
+      '<div class="q-mini tall"><b>QUESTION</b>' + esc(q.q) + '</div>' +
       '<div class="timer-wrap">' +
         '<div class="timer-label">🧠 구상 시간' + (p.prep ? '' : ' · 자유') + '</div>' +
         '<div class="timer mono" id="tTime">' + (p.prep ? mmss(p.prep) : '00:00') + '</div>' +
@@ -782,6 +783,7 @@
     var q = currentQ(); if (!q) { S.screen = 'home'; return renderHome(); }
     var p = preset();
     return stepsBar(3) +
+      '<div class="q-mini one"><b>QUESTION</b>' + esc(q.q) + '</div>' +
       '<div class="timer-wrap" style="padding-top:16px">' +
         '<div class="timer-label">🎙 영어 답변' + (p.answer ? ' · 목표 ' + mmss(p.answer) : ' · 자유') + '</div>' +
         '<div class="timer mono" id="tTime">' + (p.answer ? mmss(p.answer) : '00:00') + '</div>' +
@@ -1247,7 +1249,7 @@
           '<button data-act="customN" data-v="0">제한 없음</button></div></div>' +
         '<button class="btn btn-primary mt" data-act="startCustom">이 질문으로 시작</button>' +
       '</div></div>';
-    S.customN = 2;
+    customN = 2;
   }
 
   /* ============================================================
@@ -1413,8 +1415,12 @@
   var customN = 2;
 
   function go(screen) {
+    if (S.screen === 'settings') readSettingsFromDom();
     stopSpeak();
     if (screen !== 'answer') stopRec();
+    if (S.screen === 'home' && screen !== 'home') {
+      try { history.pushState({ s: screen }, ''); } catch (e) {}
+    }
     S.screen = screen;
     if (screen === 'q') S.showKo = false;
     render();
@@ -1425,7 +1431,11 @@
     var q = null;
     if (id === 'custom') q = S.custom;
     else for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === id) q = QUESTIONS[i];
-    if (!q) return;
+    if (!q) {
+      if (id === 'custom') toast('직접 입력한 질문은 다시 입력해야 합니다');
+      go('home');
+      return;
+    }
     S.qid = id;
     S.memo = '';
     S.answer = '';
@@ -1504,8 +1514,8 @@
         S.custom = {
           id: 'custom', area: 'all', tags: ['직접 입력'], q: txt,
           ko: '직접 입력한 질문입니다. 요구 개수에 맞춰 답변 구조를 만드세요.',
-          cond: customN ? customN + '가지 방안 + 구체적 예시' : '자유 구성',
-          condN: customN || 3,
+          cond: customN ? customN + '가지 방안 + 구체적 예시' : '자유 구성 (두 가지 이상 구조화)',
+          condN: customN || 2,
           k: [],
           hints: ['두괄식으로 결론을 먼저 말하고, “First / Second / Finally”로 개수를 드러내세요.', '각 방안에 교실 장면(누가·언제·어떻게)을 하나씩 붙이세요.', '“That’s all. Thank you.”로 종료하세요.'],
           model: '', modelKo: '직접 입력 문항은 AI 심층 평가(설정에서 키 입력)를 사용하면 문장 교정과 맞춤 모범 표현을 받을 수 있습니다.',
@@ -1547,7 +1557,11 @@
         if (qm) speak(qm.model, SET.rate);
         break;
       case 'rate':
-        SET.rate = parseFloat(v); saveSettings(SET); render();
+        SET.rate = parseFloat(v); saveSettings(SET);
+        document.querySelectorAll('.speeds button, #rateSeg button').forEach(function (b) {
+          b.classList.toggle('on', Math.abs(parseFloat(b.getAttribute('data-v')) - SET.rate) < 0.01);
+        });
+        toast('속도 ' + SET.rate + 'x');
         break;
       case 'toggleKo':
         S.showKo = !S.showKo;
@@ -1609,10 +1623,10 @@
     }
   });
 
-  /* 브라우저 뒤로가기 = 앱 뒤로가기 */
+  /* 브라우저 뒤로가기 = 앱 안에서 홈으로 */
   history.replaceState({ s: 'home' }, '');
   window.addEventListener('popstate', function () {
-    if (S.screen !== 'home') { go('home'); history.pushState({ s: 'home' }, ''); }
+    if (S.screen !== 'home') go('home');
   });
 
   /* ---------- start ---------- */

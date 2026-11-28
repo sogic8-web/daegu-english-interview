@@ -308,6 +308,14 @@ input,textarea,select{font:inherit;color:inherit}
 .progress i.warn{background:linear-gradient(90deg,#FBBF24,#F59E0B)}
 .progress i.danger{background:linear-gradient(90deg,#FB7185,#E11D48)}
 .timer-foot{display:flex;justify-content:space-between;width:100%;margin-top:7px;font-size:10.5px;color:var(--muted-2);font-weight:620}
+.q-mini{
+  margin-top:12px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-family:var(--serif);font-size:12.5px;line-height:1.55;color:#243349;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.q-mini b{font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--brand-2);display:block;margin-bottom:3px}
+.q-mini.tall{-webkit-line-clamp:9;font-size:13px;line-height:1.6}
+.q-mini.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;font-size:12px;padding:10px 12px}
 
 /* prep memo */
 .memo-lab{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 7px}
@@ -1806,6 +1814,7 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
     try { memo = localStorage.getItem(LS.memo + q.id) || ''; } catch (e) {}
     if (S.memo) memo = S.memo;
     return stepsBar(2) +
+      '<div class="q-mini tall"><b>QUESTION</b>' + esc(q.q) + '</div>' +
       '<div class="timer-wrap">' +
         '<div class="timer-label">🧠 구상 시간' + (p.prep ? '' : ' · 자유') + '</div>' +
         '<div class="timer mono" id="tTime">' + (p.prep ? mmss(p.prep) : '00:00') + '</div>' +
@@ -1873,6 +1882,7 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
     var q = currentQ(); if (!q) { S.screen = 'home'; return renderHome(); }
     var p = preset();
     return stepsBar(3) +
+      '<div class="q-mini one"><b>QUESTION</b>' + esc(q.q) + '</div>' +
       '<div class="timer-wrap" style="padding-top:16px">' +
         '<div class="timer-label">🎙 영어 답변' + (p.answer ? ' · 목표 ' + mmss(p.answer) : ' · 자유') + '</div>' +
         '<div class="timer mono" id="tTime">' + (p.answer ? mmss(p.answer) : '00:00') + '</div>' +
@@ -2338,7 +2348,7 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
           '<button data-act="customN" data-v="0">제한 없음</button></div></div>' +
         '<button class="btn btn-primary mt" data-act="startCustom">이 질문으로 시작</button>' +
       '</div></div>';
-    S.customN = 2;
+    customN = 2;
   }
 
   /* ============================================================
@@ -2504,8 +2514,12 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
   var customN = 2;
 
   function go(screen) {
+    if (S.screen === 'settings') readSettingsFromDom();
     stopSpeak();
     if (screen !== 'answer') stopRec();
+    if (S.screen === 'home' && screen !== 'home') {
+      try { history.pushState({ s: screen }, ''); } catch (e) {}
+    }
     S.screen = screen;
     if (screen === 'q') S.showKo = false;
     render();
@@ -2516,7 +2530,11 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
     var q = null;
     if (id === 'custom') q = S.custom;
     else for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === id) q = QUESTIONS[i];
-    if (!q) return;
+    if (!q) {
+      if (id === 'custom') toast('직접 입력한 질문은 다시 입력해야 합니다');
+      go('home');
+      return;
+    }
     S.qid = id;
     S.memo = '';
     S.answer = '';
@@ -2595,8 +2613,8 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
         S.custom = {
           id: 'custom', area: 'all', tags: ['직접 입력'], q: txt,
           ko: '직접 입력한 질문입니다. 요구 개수에 맞춰 답변 구조를 만드세요.',
-          cond: customN ? customN + '가지 방안 + 구체적 예시' : '자유 구성',
-          condN: customN || 3,
+          cond: customN ? customN + '가지 방안 + 구체적 예시' : '자유 구성 (두 가지 이상 구조화)',
+          condN: customN || 2,
           k: [],
           hints: ['두괄식으로 결론을 먼저 말하고, “First / Second / Finally”로 개수를 드러내세요.', '각 방안에 교실 장면(누가·언제·어떻게)을 하나씩 붙이세요.', '“That’s all. Thank you.”로 종료하세요.'],
           model: '', modelKo: '직접 입력 문항은 AI 심층 평가(설정에서 키 입력)를 사용하면 문장 교정과 맞춤 모범 표현을 받을 수 있습니다.',
@@ -2638,7 +2656,11 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
         if (qm) speak(qm.model, SET.rate);
         break;
       case 'rate':
-        SET.rate = parseFloat(v); saveSettings(SET); render();
+        SET.rate = parseFloat(v); saveSettings(SET);
+        document.querySelectorAll('.speeds button, #rateSeg button').forEach(function (b) {
+          b.classList.toggle('on', Math.abs(parseFloat(b.getAttribute('data-v')) - SET.rate) < 0.01);
+        });
+        toast('속도 ' + SET.rate + 'x');
         break;
       case 'toggleKo':
         S.showKo = !S.showKo;
@@ -2700,10 +2722,10 @@ I am not yet an expert, but I am consistent, reflective, and willing to grow wit
     }
   });
 
-  /* 브라우저 뒤로가기 = 앱 뒤로가기 */
+  /* 브라우저 뒤로가기 = 앱 안에서 홈으로 */
   history.replaceState({ s: 'home' }, '');
   window.addEventListener('popstate', function () {
-    if (S.screen !== 'home') { go('home'); history.pushState({ s: 'home' }, ''); }
+    if (S.screen !== 'home') go('home');
   });
 
   /* ---------- start ---------- */

@@ -74,7 +74,7 @@ src/shell.html    HTML 뼈대
 src/styles.css    디자인 시스템
 src/questions.js  문제 은행 21문항
 src/app.js        화면·타이머·TTS/STT·채점·AI 평가
-_src/             로컬 검증 스크립트(verify.py, verify2.py)와 PDF 원문 추출 텍스트
+_src/             로컬 검증 스크립트(verify.py, verify2.py, shots.py) — 저장소에는 올리지 않음
 ```
 
 빌드: `python3 build.py`
